@@ -1,0 +1,298 @@
+{
+  "nodes": [
+    {
+      "id": "A",
+      "label": "開始",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "B",
+      "label": "概覽 (§2.1",
+      "section": "2.1",
+      "equations": []
+    },
+    {
+      "id": "C",
+      "label": "選擇模型路徑",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "D1",
+      "label": "設定 GRPO 演算法 (§2.2.1, 式 1",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "D2",
+      "label": "從舊策略 π_{θ_{old}} 抽樣 G 個輸出 {o_i} (§2.2.1",
+      "section": "2.2.1",
+      "equations": []
+    },
+    {
+      "id": "D3",
+      "label": "根據規則取得獎勵 r_i (§2.2.2",
+      "section": "2.2.2",
+      "equations": []
+    },
+    {
+      "id": "D4",
+      "label": "計算優勢 A_i = (r_i-mean)/std (§2.2.1, 式 3",
+      "section": "2.2.1",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "D5",
+      "label": "計算 KL 散度 D_{KL}(π_θ||π_{ref}) (§2.2.1, 式 2",
+      "section": "2.2.1",
+      "equations": [
+        "2"
+      ]
+    },
+    {
+      "id": "D6",
+      "label": "更新策略 π_θ 使 J_{GRPO} 最大化 (§2.2.1, 式 1",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "D7",
+      "label": "是否收斂?",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "E1",
+      "label": "結束 DeepSeek‑R1‑Zero 訓練 (§2.2",
+      "section": "2.2",
+      "equations": []
+    },
+    {
+      "id": "F1",
+      "label": "收集冷啟動長 CoT 資料並微調基礎模型 (§2.3.1",
+      "section": "2.3.1",
+      "equations": []
+    },
+    {
+      "id": "F2",
+      "label": "使用相同 GRPO 進行推理導向 RL (§2.3.2",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "F3",
+      "label": "計算語言一致性獎勵（目標語言比例） (§2.3.2",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "F4",
+      "label": "合併準確度獎勵與語言一致性獎勵（求和） (§2.3.2",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "F5",
+      "label": "更新策略 π_θ（同 GRPO）直至收斂 (§2.3.2",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "G1",
+      "label": "從收斂檢查點執行拒絕抽樣產生推理 SFT 資料 (§2.3.3",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "G2",
+      "label": "收集非推理資料（寫作、翻譯等） (§2.3.3",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "G3",
+      "label": "合併 600k 推理 + 200k 非推理 = 800k 樣本 (§2.3.3",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "G4",
+      "label": "對 DeepSeek‑V3‑Base 進行 2 epoch SFT (§2.3.3",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "H1",
+      "label": "二次 RL：所有情境 (§2.3.4",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "H2",
+      "label": "對推理資料使用規則獎勵 (§2.3.4",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "H3",
+      "label": "對一般資料使用偏好模型獎勵，評估 helpfulness（摘要）與 harmlessness（全回應） (§2.3.4",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "H4",
+      "label": "更新策略 π_θ，完成最終模型 (§2.3.4",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "I1",
+      "label": "蒸餾至小模型 (§2.4",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "I2",
+      "label": "使用 800k SFT 資料微調 Qwen / Llama 系列 (§2.4",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "I3",
+      "label": "結束蒸餾，得到小模型 (§2.4",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "Z",
+      "label": "結束",
+      "section": "",
+      "equations": []
+    }
+  ],
+  "edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D1"
+    ],
+    [
+      "D1",
+      "D2"
+    ],
+    [
+      "D2",
+      "D3"
+    ],
+    [
+      "D3",
+      "D4"
+    ],
+    [
+      "D4",
+      "D5"
+    ],
+    [
+      "D5",
+      "D6"
+    ],
+    [
+      "D6",
+      "D7"
+    ],
+    [
+      "D7",
+      "D1"
+    ],
+    [
+      "D7",
+      "E1"
+    ],
+    [
+      "C",
+      "F1"
+    ],
+    [
+      "F1",
+      "F2"
+    ],
+    [
+      "F2",
+      "F3"
+    ],
+    [
+      "F3",
+      "F4"
+    ],
+    [
+      "F4",
+      "F5"
+    ],
+    [
+      "F5",
+      "G1"
+    ],
+    [
+      "G1",
+      "G2"
+    ],
+    [
+      "G2",
+      "G3"
+    ],
+    [
+      "G3",
+      "G4"
+    ],
+    [
+      "G4",
+      "H1"
+    ],
+    [
+      "H1",
+      "H2"
+    ],
+    [
+      "H2",
+      "H3"
+    ],
+    [
+      "H3",
+      "H4"
+    ],
+    [
+      "H4",
+      "I1"
+    ],
+    [
+      "I1",
+      "I2"
+    ],
+    [
+      "I2",
+      "I3"
+    ],
+    [
+      "I3",
+      "Z"
+    ],
+    [
+      "E1",
+      "Z"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "syntax_error_rate": 1.0,
+    "node_recall": 0.9584,
+    "node_precision": 0.3465,
+    "edge_precision": 0.6227,
+    "edge_recall": 0.5909,
+    "citation_accuracy": 0.5644,
+    "avg_nodes_per_chart": 34,
+    "seconds": 38.03,
+    "total_tokens": 5818
+  },
+  "ours": {
+    "syntax_error_rate": 0.0,
+    "node_recall": 0.9584,
+    "node_precision": 0.3541,
+    "edge_precision": 0.5228,
+    "edge_recall": 0.5,
+    "citation_accuracy": 0.7841,
+    "avg_nodes_per_chart": 5.3125,
+    "seconds": 208.57,
+    "total_tokens": 32312.5
+  }
+}

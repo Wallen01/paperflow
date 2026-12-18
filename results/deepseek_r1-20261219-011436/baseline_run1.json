@@ -1,0 +1,436 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "label": "開始",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "choose",
+      "label": "選擇方法",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "zero",
+      "label": "DeepSeek‑R1‑Zero（§2.2）",
+      "section": "2.2",
+      "equations": []
+    },
+    {
+      "id": "r1",
+      "label": "DeepSeek‑R1（§2.3）",
+      "section": "2.3",
+      "equations": []
+    },
+    {
+      "id": "init_zero",
+      "label": "初始化基礎模型（無 SFT）（§2.2）",
+      "section": "2.2",
+      "equations": []
+    },
+    {
+      "id": "grpo_obj",
+      "label": "計算 GRPO 目標（§2.2.1, 式 1）",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "sample_group",
+      "label": "從舊政策抽樣輸出群組 $\\{o_i\\}_{i=1}^G$（§2.2.1）",
+      "section": "2.2.1",
+      "equations": []
+    },
+    {
+      "id": "compute_A",
+      "label": "計算 Advantage $A_i$（§2.2.1, 式 3）",
+      "section": "2.2.1",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "compute_KL",
+      "label": "計算 KL 散度 $\\mathbb{D}_{KL}$（§2.2.1, 式 2）",
+      "section": "2.2.1",
+      "equations": [
+        "2"
+      ]
+    },
+    {
+      "id": "opt_policy",
+      "label": "更新政策模型 $\\pi_{\\theta}$（§2.2.1, 式 1）",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "reward_model",
+      "label": "建立規則式獎勵模型（§2.2.2）",
+      "section": "2.2.2",
+      "equations": []
+    },
+    {
+      "id": "acc_reward",
+      "label": "Accuracy 獎勵（§2.2.2）",
+      "section": "2.2.2",
+      "equations": []
+    },
+    {
+      "id": "fmt_reward",
+      "label": "Format 獎勵（§2.2.2）",
+      "section": "2.2.2",
+      "equations": []
+    },
+    {
+      "id": "reward_sum",
+      "label": "合併獎勵（Accuracy + Format）（§2.2.2）",
+      "section": "2.2.2",
+      "equations": []
+    },
+    {
+      "id": "template",
+      "label": "設計訓練模板：先推理後答案（§2.2.3）",
+      "section": "2.2.3",
+      "equations": []
+    },
+    {
+      "id": "rl_loop_zero",
+      "label": "RL 迭代訓練直至收斂（§2.2.1）",
+      "section": "2.2.1",
+      "equations": []
+    },
+    {
+      "id": "output_zero",
+      "label": "產生 DeepSeek‑R1‑Zero 模型（§2.2）",
+      "section": "2.2",
+      "equations": []
+    },
+    {
+      "id": "cold_start",
+      "label": "Cold‑Start：蒐集長 CoT 資料並微調基礎模型（§2.3.1）",
+      "section": "2.3.1",
+      "equations": []
+    },
+    {
+      "id": "rl_reason",
+      "label": "Reasoning‑oriented RL（§2.3.2）",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "sample_group_r1",
+      "label": "抽樣輸出群組（同 GRPO）（§2.3.2）",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "compute_A_r1",
+      "label": "計算 Advantage $A_i$（§2.2.1, 式 3）",
+      "section": "2.2.1",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "compute_KL_r1",
+      "label": "計算 KL 散度（§2.2.1, 式 2）",
+      "section": "2.2.1",
+      "equations": [
+        "2"
+      ]
+    },
+    {
+      "id": "lang_reward",
+      "label": "計算語言一致性獎勵（§2.3.2）",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "combine_reward",
+      "label": "合併 Accuracy 與語言一致性獎勵（§2.3.2）",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "opt_policy_r1",
+      "label": "更新政策模型（§2.2.1, 式 1）",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "rl_loop_r1",
+      "label": "RL 迭代訓練直至收斂（§2.3.2）",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "rejection_sampling",
+      "label": "拒絕抽樣與 SFT 資料蒐集（§2.3.3）",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "reasoning_data",
+      "label": "產生推理資料（≈ 600k）並篩選（§2.3.3）",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "non_reasoning_data",
+      "label": "產生非推理資料（≈ 200k）並合併（§2.3.3）",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "combine_dataset",
+      "label": "組合約 800k 樣本（§2.3.3）",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "sft_finetune",
+      "label": "以 SFT 微調 2 epoch（§2.3.3）",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "rl_all",
+      "label": "全場景二次 RL（§2.3.4）",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "reasoning_rewards",
+      "label": "推理資料使用規則獎勵（§2.3.4）",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "preference_rewards",
+      "label": "一般資料使用人類偏好獎勵模型（§2.3.4）",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "final_policy_r1",
+      "label": "更新模型政策（§2.3.4）",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "output_r1",
+      "label": "產生 DeepSeek‑R1 模型（§2.3）",
+      "section": "2.3",
+      "equations": []
+    },
+    {
+      "id": "distill",
+      "label": "蒐集 800k SFT 樣本（§2.4）",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "small_models",
+      "label": "以 SFT 微調小型模型 (Qwen, Llama)（§2.4）",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "output_distilled",
+      "label": "產生小模型（Distilled）（§2.4）",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "end",
+      "label": "結束",
+      "section": "",
+      "equations": []
+    }
+  ],
+  "edges": [
+    [
+      "start",
+      "choose"
+    ],
+    [
+      "choose",
+      "zero"
+    ],
+    [
+      "choose",
+      "r1"
+    ],
+    [
+      "zero",
+      "init_zero"
+    ],
+    [
+      "init_zero",
+      "grpo_obj"
+    ],
+    [
+      "grpo_obj",
+      "sample_group"
+    ],
+    [
+      "sample_group",
+      "compute_A"
+    ],
+    [
+      "compute_A",
+      "compute_KL"
+    ],
+    [
+      "compute_KL",
+      "opt_policy"
+    ],
+    [
+      "opt_policy",
+      "reward_model"
+    ],
+    [
+      "reward_model",
+      "acc_reward"
+    ],
+    [
+      "reward_model",
+      "fmt_reward"
+    ],
+    [
+      "acc_reward",
+      "reward_sum"
+    ],
+    [
+      "fmt_reward",
+      "reward_sum"
+    ],
+    [
+      "reward_sum",
+      "template"
+    ],
+    [
+      "template",
+      "rl_loop_zero"
+    ],
+    [
+      "rl_loop_zero",
+      "output_zero"
+    ],
+    [
+      "r1",
+      "cold_start"
+    ],
+    [
+      "cold_start",
+      "rl_reason"
+    ],
+    [
+      "rl_reason",
+      "sample_group_r1"
+    ],
+    [
+      "sample_group_r1",
+      "compute_A_r1"
+    ],
+    [
+      "compute_A_r1",
+      "compute_KL_r1"
+    ],
+    [
+      "compute_KL_r1",
+      "lang_reward"
+    ],
+    [
+      "lang_reward",
+      "combine_reward"
+    ],
+    [
+      "combine_reward",
+      "opt_policy_r1"
+    ],
+    [
+      "opt_policy_r1",
+      "rl_loop_r1"
+    ],
+    [
+      "rl_loop_r1",
+      "rejection_sampling"
+    ],
+    [
+      "rejection_sampling",
+      "reasoning_data"
+    ],
+    [
+      "rejection_sampling",
+      "non_reasoning_data"
+    ],
+    [
+      "reasoning_data",
+      "combine_dataset"
+    ],
+    [
+      "non_reasoning_data",
+      "combine_dataset"
+    ],
+    [
+      "combine_dataset",
+      "sft_finetune"
+    ],
+    [
+      "sft_finetune",
+      "rl_all"
+    ],
+    [
+      "rl_all",
+      "reasoning_rewards"
+    ],
+    [
+      "rl_all",
+      "preference_rewards"
+    ],
+    [
+      "reasoning_rewards",
+      "final_policy_r1"
+    ],
+    [
+      "preference_rewards",
+      "final_policy_r1"
+    ],
+    [
+      "final_policy_r1",
+      "output_r1"
+    ],
+    [
+      "output_r1",
+      "distill"
+    ],
+    [
+      "distill",
+      "small_models"
+    ],
+    [
+      "small_models",
+      "output_distilled"
+    ],
+    [
+      "output_zero",
+      "end"
+    ],
+    [
+      "output_r1",
+      "end"
+    ],
+    [
+      "output_distilled",
+      "end"
+    ]
+  ]
+}
