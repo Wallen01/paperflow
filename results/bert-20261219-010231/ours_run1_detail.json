@@ -1,0 +1,537 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "MT1__s1",
+        "label": "建構輸入嵌入",
+        "detail": "將文字切詞、加入 [CLS]/[SEP]，再加上 token、segment、position 嵌入並相加",
+        "input": "原始文字序列",
+        "output": "輸入嵌入 E",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "special token",
+        "unverified": false
+      },
+      {
+        "id": "MT1__s2",
+        "label": "雙向 Transformer 編碼",
+        "detail": "多層雙向 Transformer 編碼器處理嵌入序列，產生隱藏層表示",
+        "input": "輸入嵌入 E",
+        "output": "Transformer 隱藏層",
+        "section": "model-architecture",
+        "equations": [],
+        "evidence": "Transformer",
+        "unverified": false
+      },
+      {
+        "id": "MT1__s3",
+        "label": "輸出隱藏層表示",
+        "detail": "取得最終的隱藏層向量作為模型輸出",
+        "input": "Transformer 隱藏層",
+        "output": "Transformer 隱藏層表示",
+        "section": "model-architecture",
+        "equations": [],
+        "evidence": "hidden state",
+        "unverified": false
+      },
+      {
+        "id": "MT2__s1",
+        "label": "加入特殊標記",
+        "detail": "在文字序列前後加上 [CLS]、[SEP] 以形成完整的 token 序列",
+        "input": "文字序列 (含特殊標記)",
+        "output": "token 序列含 [CLS]、[SEP]",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "The first token of every sequence is always a special classification token ([CLS])",
+        "unverified": false
+      },
+      {
+        "id": "MT2__s2",
+        "label": "WordPiece 嵌入",
+        "detail": "將每個 token 轉成 WordPiece 向量",
+        "input": "token 序列含 [CLS]、[SEP]",
+        "output": "token 嵌入向量",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "We use WordPiece embeddings with a 30,000 token vocabulary.",
+        "unverified": false
+      },
+      {
+        "id": "MT2__s3",
+        "label": "段落（segment）嵌入",
+        "detail": "加入表示 token 屬於句子 A 或 B 的學習段落向量",
+        "input": "token 嵌入向量",
+        "output": "加入段落嵌入的向量",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "we add a learned embedding to every token indicating whether it belongs to sentence A or sentence B",
+        "unverified": false
+      },
+      {
+        "id": "MT2__s4",
+        "label": "位置嵌入",
+        "detail": "為每個 token 加入其在序列中的位置向量",
+        "input": "加入段落嵌入的向量",
+        "output": "加入位置嵌入的向量",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "its input representation is constructed by summing the corresponding token, segment, and position embeddings",
+        "unverified": false
+      },
+      {
+        "id": "MT2__s5",
+        "label": "形成最終輸入向量",
+        "detail": "將 token、segment、position 三種嵌入相加得到 E",
+        "input": "加入位置嵌入的向量",
+        "output": "結合位置、段落、分段嵌入的向量",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "its input representation is constructed by summing the corresponding token, segment, and position embeddings",
+        "unverified": false
+      },
+      {
+        "id": "MT3__s1",
+        "label": "取樣遮蔽位置",
+        "detail": "隨機選取 15% token 做遮蔽",
+        "input": "未標記文字序列",
+        "output": "含遮蔽標記的序列",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "我們隨機遮蔽 15% 的 token",
+        "unverified": false
+      },
+      {
+        "id": "MT3__s2",
+        "label": "替換遮蔽 token",
+        "detail": "根據機率把選中的 token 換成 [MASK]/隨機/不變",
+        "input": "含遮蔽標記的序列",
+        "output": "處理後的序列",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "80% 換成 [MASK]，10% 隨機，10% 不變",
+        "unverified": false
+      },
+      {
+        "id": "MT3__s3",
+        "label": "MLM 前向傳播",
+        "detail": "將序列送入 BERT，取得隱向量",
+        "input": "處理後的序列",
+        "output": "隱向量（含 mask token 表徵）",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "最後隱向量餵入 softmax",
+        "unverified": false
+      },
+      {
+        "id": "MT3__s4",
+        "label": "MLM 預測與損失",
+        "detail": "對 mask token 用 softmax 預測原始詞，計算交叉熵",
+        "input": "隱向量（含 mask token 表徵）",
+        "output": "MLM 損失",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "用 cross entropy loss 預測原始 token",
+        "unverified": false
+      },
+      {
+        "id": "MT3__s5",
+        "label": "NSP 預測與損失",
+        "detail": "用 [CLS] 表徵進行二分類，計算交叉熵",
+        "input": "隱向量（含 mask token 表徵）",
+        "output": "NSP 損失",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "C 用於 next sentence prediction",
+        "unverified": false
+      },
+      {
+        "id": "MT3__s6",
+        "label": "合併損失並更新參數",
+        "detail": "將 MLM 與 NSP 損失加權求和，反向傳播更新模型參數",
+        "input": "MLM 損失, NSP 損失",
+        "output": "預訓練好的參數 (MLM, NSP)",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "同時訓練兩個任務",
+        "unverified": false
+      },
+      {
+        "id": "MT4__s1",
+        "label": "插入任務特定輸入",
+        "detail": "把任務的輸入/輸出資訊接到 BERT",
+        "input": "預訓練參數 + 標記資料",
+        "output": "BERT 搭配任務輸入",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "plug in the task-specific inputs and outputs into BERT",
+        "unverified": false
+      },
+      {
+        "id": "MT4__s2",
+        "label": "端到端微調參數",
+        "detail": "對全部參數進行微調",
+        "input": "BERT 搭配任務輸入",
+        "output": "微調完成的 BERT",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "fine-tune all the parameters end-to-end",
+        "unverified": false
+      },
+      {
+        "id": "MT4__s3",
+        "label": "產生任務專屬模型",
+        "detail": "透過輸出層得到最終模型",
+        "input": "微調完成的 BERT",
+        "output": "任務專屬模型",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "output layer for classification",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      [
+        "MT1__s1",
+        "MT1__s2"
+      ],
+      [
+        "MT1__s2",
+        "MT1__s3"
+      ],
+      [
+        "MT2__s1",
+        "MT2__s2"
+      ],
+      [
+        "MT2__s2",
+        "MT2__s3"
+      ],
+      [
+        "MT2__s3",
+        "MT2__s4"
+      ],
+      [
+        "MT2__s4",
+        "MT2__s5"
+      ],
+      [
+        "MT3__s1",
+        "MT3__s2"
+      ],
+      [
+        "MT3__s2",
+        "MT3__s3"
+      ],
+      [
+        "MT3__s3",
+        "MT3__s4"
+      ],
+      [
+        "MT3__s4",
+        "MT3__s5"
+      ],
+      [
+        "MT3__s5",
+        "MT3__s6"
+      ],
+      [
+        "MT4__s1",
+        "MT4__s2"
+      ],
+      [
+        "MT4__s2",
+        "MT4__s3"
+      ],
+      [
+        "MT1__s3",
+        "MT2__s1"
+      ],
+      [
+        "MT2__s5",
+        "MT3__s1"
+      ],
+      [
+        "MT3__s6",
+        "MT4__s1"
+      ]
+    ]
+  },
+  "charts": 5,
+  "syntax_error_charts": 0,
+  "unverified_charts": 0,
+  "avg_nodes_per_chart": 4.6,
+  "retries": 0,
+  "seconds": 119.67,
+  "wall_seconds": 130.7,
+  "usage": {
+    "calls": 5,
+    "input_tokens": 11297,
+    "output_tokens": 8029,
+    "seconds": 119.67
+  },
+  "syntax_error_rate": 0.0,
+  "total_tokens": 19326,
+  "match": {
+    "MT2__s2": "g3",
+    "MT3__s2": "g4",
+    "MT2__s5": "g5",
+    "MT1__s2": "g6",
+    "MT3__s4": "g7",
+    "MT3__s5": "g8",
+    "MT4__s1": "g9",
+    "MT4__s2": "g10"
+  },
+  "metrics": {
+    "node_recall": 0.8,
+    "node_precision": 0.4706,
+    "edge_precision": 0.2857,
+    "edge_recall": 0.2,
+    "citation_accuracy": 1.0,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 17,
+      "matched": 8,
+      "gold_edges": 10,
+      "pred_edges_between_matched": 7
+    },
+    "missing_gold": [
+      "g1",
+      "g2"
+    ],
+    "per_node": [
+      {
+        "pred": "MT1__s1",
+        "pred_label": "建構輸入嵌入",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "input-output-representations",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT1__s2",
+        "pred_label": "雙向 Transformer 編碼",
+        "gold": "g6",
+        "gold_label": "多層雙向 Transformer 編碼器算出每個 token 的隱藏向量",
+        "pred_cite": [
+          "model-architecture",
+          []
+        ],
+        "gold_cite": [
+          "model-architecture",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT1__s3",
+        "pred_label": "輸出隱藏層表示",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "model-architecture",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT2__s1",
+        "pred_label": "加入特殊標記",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "input-output-representations",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT2__s2",
+        "pred_label": "WordPiece 嵌入",
+        "gold": "g3",
+        "gold_label": "WordPiece 斷詞，開頭加 [CLS]、兩句之間加 [SEP]",
+        "pred_cite": [
+          "input-output-representations",
+          []
+        ],
+        "gold_cite": [
+          "input-output-representations",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT2__s3",
+        "pred_label": "段落（segment）嵌入",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "input-output-representations",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT2__s4",
+        "pred_label": "位置嵌入",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "input-output-representations",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT2__s5",
+        "pred_label": "形成最終輸入向量",
+        "gold": "g5",
+        "gold_label": "token、segment、position 三種嵌入相加成輸入表示",
+        "pred_cite": [
+          "input-output-representations",
+          []
+        ],
+        "gold_cite": [
+          "input-output-representations",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT3__s1",
+        "pred_label": "取樣遮蔽位置",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT3__s2",
+        "pred_label": "替換遮蔽 token",
+        "gold": "g4",
+        "gold_label": "隨機選 15% 的 token：80% 換成 [MASK]、10% 換隨機詞、10% 不變",
+        "pred_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "gold_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT3__s3",
+        "pred_label": "MLM 前向傳播",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT3__s4",
+        "pred_label": "MLM 預測與損失",
+        "gold": "g7",
+        "gold_label": "用被遮住位置的向量 T_i 預測原本的 token（交叉熵）",
+        "pred_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "gold_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT3__s5",
+        "pred_label": "NSP 預測與損失",
+        "gold": "g8",
+        "gold_label": "用 [CLS] 的向量 C 判斷 B 是不是 A 的下一句",
+        "pred_cite": [
+          "task-2-next-sentence-prediction-nsp",
+          []
+        ],
+        "gold_cite": [
+          "task-2-next-sentence-prediction-nsp",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT3__s6",
+        "pred_label": "合併損失並更新參數",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "MT4__s1",
+        "pred_label": "插入任務特定輸入",
+        "gold": "g9",
+        "gold_label": "用預訓練參數初始化，依任務接上輸入格式和輸出層",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT4__s2",
+        "pred_label": "端到端微調參數",
+        "gold": "g10",
+        "gold_label": "用下游任務的標註資料端到端微調所有參數",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "MT4__s3",
+        "pred_label": "產生任務專屬模型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      }
+    ]
+  },
+  "node_recall": 0.8,
+  "node_precision": 0.4706,
+  "edge_precision": 0.2857,
+  "edge_recall": 0.2,
+  "citation_accuracy": 1.0
+}

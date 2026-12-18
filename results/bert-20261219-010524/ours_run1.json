@@ -1,0 +1,321 @@
+{
+  "nodes": [
+    {
+      "id": "ME1__s1",
+      "label": "文字切分與特殊標記",
+      "detail": "將原始文字切成 WordPiece，加入 [CLS]、[SEP] 等特殊標記",
+      "input": "無標記文本",
+      "output": "含特殊標記的 token 序列",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "The first token of every sequence is always a special classification token ([CLS])",
+      "unverified": false
+    },
+    {
+      "id": "ME1__s2",
+      "label": "輸入向量構建",
+      "detail": "把 token、segment、position 嵌入相加得到輸入向量 E",
+      "input": "含特殊標記的 token 序列",
+      "output": "輸入嵌入 E",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "For a given token, its input representation is constructed by summing the corresponding token, segment, and position embeddings.",
+      "unverified": false
+    },
+    {
+      "id": "ME1__s3",
+      "label": "Bidirectional Transformer 編碼",
+      "detail": "將輸入嵌入送入多層雙向 Transformer 編碼器",
+      "input": "輸入嵌入 E",
+      "output": "Bidirectional Transformer 編碼器",
+      "section": "model-architecture",
+      "equations": [],
+      "evidence": "BERT’s model architecture is a multi-layer bidirectional Transformer encoder",
+      "unverified": false
+    },
+    {
+      "id": "ME2__s1",
+      "label": "WordPiece 分詞",
+      "detail": "把原始文字切成 WordPiece token",
+      "input": "原始文字序列",
+      "output": "WordPiece token 序列",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "We use WordPiece embeddings with a 30,000 token vocabulary.",
+      "unverified": false
+    },
+    {
+      "id": "ME2__s2",
+      "label": "加入特殊標記",
+      "detail": "在序列首加 [CLS]，句間加 [SEP]",
+      "input": "WordPiece token 序列",
+      "output": "加入 [CLS]/[SEP] 後的 token 序列",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "The first token of every sequence is always a special classification token ([CLS]).",
+      "unverified": false
+    },
+    {
+      "id": "ME2__s3",
+      "label": "段落嵌入",
+      "detail": "為每個 token 加入指示句子 A/B 的 segment embedding",
+      "input": "加入 [CLS]/[SEP] 後的 token 序列",
+      "output": "帶 segment 信息的 token 序列",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "we add a learned embedding to every token indicating whether it belongs to sentence A or sentence B.",
+      "unverified": false
+    },
+    {
+      "id": "ME2__s4",
+      "label": "位置嵌入",
+      "detail": "為每個位置加入 position embedding",
+      "input": "帶 segment 信息的 token 序列",
+      "output": "帶位置資訊的 token 序列",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "For a given token, its input representation is constructed by summing the corresponding token, segment, and position embeddings.",
+      "unverified": false
+    },
+    {
+      "id": "ME2__s5",
+      "label": "組合輸入向量",
+      "detail": "把 token、segment、position 三種嵌入相加得到最終向量 E",
+      "input": "帶位置資訊的 token 序列",
+      "output": "結合句子/句對的輸入向量",
+      "section": "input-output-representations",
+      "equations": [],
+      "evidence": "For a given token, its input representation is constructed by summing the corresponding token, segment, and position embeddings.",
+      "unverified": false
+    },
+    {
+      "id": "ME3__s1",
+      "label": "隨機遮蔽 (Masking)",
+      "detail": "隨機選 15% token 並以 [MASK]/隨機/不變 方式遮蔽",
+      "input": "Bidirectional Transformer, 輸入向量",
+      "output": "遮蔽後的輸入序列",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "我們隨機遮蔽 15% 的 token",
+      "unverified": false
+    },
+    {
+      "id": "ME3__s2",
+      "label": "Masked LM 預測",
+      "detail": "將遮蔽位置的隱向量餵入 softmax 予以預測",
+      "input": "遮蔽後的輸入序列",
+      "output": "MLM 預測損失",
+      "section": "task-1-masked-lm",
+      "equations": [],
+      "evidence": "最後隱藏向量餵入 softmax",
+      "unverified": false
+    },
+    {
+      "id": "ME3__s3",
+      "label": "Next Sentence Prediction",
+      "detail": "利用句子對的 CLS 向量進行二元分類",
+      "input": "遮蔽後的輸入序列",
+      "output": "NSP 預測損失",
+      "section": "task-2-next-sentence-prediction-nsp",
+      "equations": [],
+      "evidence": "用於二元 NSP 任務",
+      "unverified": false
+    },
+    {
+      "id": "ME3__s4",
+      "label": "更新模型參數",
+      "detail": "結合 MLM 與 NSP 損失更新 BERT 參數",
+      "input": "MLM 預測損失, NSP 預測損失",
+      "output": "預訓練模型參數",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "預訓練 BERT",
+      "unverified": false
+    },
+    {
+      "id": "ME4__s1",
+      "label": "選擇遮蔽 token",
+      "detail": "從輸入序列隨機挑選 15% token 作為遮蔽目標",
+      "input": "預訓練模型、隨機遮蔽的 token",
+      "output": "被選取的遮蔽 token 位置",
+      "section": "task-1-masked-lm",
+      "equations": [],
+      "evidence": "mask 15% of all WordPiece tokens in each sequence at random",
+      "unverified": false
+    },
+    {
+      "id": "ME4__s2",
+      "label": "應用遮蔽策略",
+      "detail": "依 80%/10%/10% 規則將選取的 token 替換為 [MASK]、隨機或保持不變",
+      "input": "被選取的遮蔽 token 位置",
+      "output": "處理後的序列含 [MASK]、隨機或原始 token",
+      "section": "task-1-masked-lm",
+      "equations": [],
+      "evidence": "replace the i‑th token with the [MASK] token 80% of the time",
+      "unverified": false
+    },
+    {
+      "id": "ME4__s3",
+      "label": "取得隱藏向量",
+      "detail": "模型對處理後序列前向傳播，得到每個 token 的隱向表示",
+      "input": "處理後的序列含 [MASK]、隨機或原始 token",
+      "output": "遮蔽位置的隱藏向量",
+      "section": "task-1-masked-lm",
+      "equations": [],
+      "evidence": "final hidden vectors corresponding to the mask tokens are fed into an output softmax",
+      "unverified": false
+    },
+    {
+      "id": "ME4__s4",
+      "label": "預測詞彙分布",
+      "detail": "將遮蔽位置的隱藏向量經 vocab softmax，得到詞彙分布",
+      "input": "遮蔽位置的隱藏向量",
+      "output": "MLM 預測的詞彙分布",
+      "section": "task-1-masked-lm",
+      "equations": [],
+      "evidence": "T_i will be used to predict the original token",
+      "unverified": false
+    },
+    {
+      "id": "ME5__s1",
+      "label": "標記句子對",
+      "detail": "依 50% 機率將 B 標記為 IsNext 或 NotNext",
+      "input": "預訓練模型、句子對",
+      "output": "標記好的句子對",
+      "section": "task-2-next-sentence-prediction-nsp",
+      "equations": [],
+      "evidence": "50% of the time B is the actual next sentence",
+      "unverified": false
+    },
+    {
+      "id": "ME5__s2",
+      "label": "NSP 預測",
+      "detail": "使用預訓練模型 C 判斷句子對是否相鄰",
+      "input": "標記好的句子對",
+      "output": "NSP 預測結果（是否相鄰）",
+      "section": "task-2-next-sentence-prediction-nsp",
+      "equations": [],
+      "evidence": "C is used for next sentence prediction (NSP)",
+      "unverified": false
+    },
+    {
+      "id": "ME6__s1",
+      "label": "準備任務輸入",
+      "detail": "把標記資料轉成句子 A、B 作為 BERT 輸入",
+      "input": "預訓練好的參數、標記資料",
+      "output": "任務特定句子對輸入",
+      "section": "3.2",
+      "equations": [],
+      "evidence": "sentence A and",
+      "unverified": false
+    },
+    {
+      "id": "ME6__s2",
+      "label": "端到端微調",
+      "detail": "在任務資料上對全部參數做微調",
+      "input": "任務特定句子對輸入",
+      "output": "微調後的 BERT 參數",
+      "section": "3.2",
+      "equations": [],
+      "evidence": "fine-tune all",
+      "unverified": false
+    },
+    {
+      "id": "ME6__s3",
+      "label": "加入任務輸出層",
+      "detail": "使用 [CLS] 表示或 token 表示做分類或標記",
+      "input": "微調後的 BERT 參數",
+      "output": "針對下游任務的微調模型",
+      "section": "3.2",
+      "equations": [],
+      "evidence": "CLS",
+      "unverified": false
+    }
+  ],
+  "edges": [
+    [
+      "ME1__s1",
+      "ME1__s2"
+    ],
+    [
+      "ME1__s2",
+      "ME1__s3"
+    ],
+    [
+      "ME2__s1",
+      "ME2__s2"
+    ],
+    [
+      "ME2__s2",
+      "ME2__s3"
+    ],
+    [
+      "ME2__s3",
+      "ME2__s4"
+    ],
+    [
+      "ME2__s4",
+      "ME2__s5"
+    ],
+    [
+      "ME3__s1",
+      "ME3__s2"
+    ],
+    [
+      "ME3__s1",
+      "ME3__s3"
+    ],
+    [
+      "ME3__s2",
+      "ME3__s4"
+    ],
+    [
+      "ME3__s3",
+      "ME3__s4"
+    ],
+    [
+      "ME4__s1",
+      "ME4__s2"
+    ],
+    [
+      "ME4__s2",
+      "ME4__s3"
+    ],
+    [
+      "ME4__s3",
+      "ME4__s4"
+    ],
+    [
+      "ME5__s1",
+      "ME5__s2"
+    ],
+    [
+      "ME6__s1",
+      "ME6__s2"
+    ],
+    [
+      "ME6__s2",
+      "ME6__s3"
+    ],
+    [
+      "ME1__s3",
+      "ME2__s1"
+    ],
+    [
+      "ME2__s5",
+      "ME3__s1"
+    ],
+    [
+      "ME3__s4",
+      "ME4__s1"
+    ],
+    [
+      "ME4__s4",
+      "ME5__s1"
+    ],
+    [
+      "ME5__s2",
+      "ME6__s1"
+    ]
+  ]
+}

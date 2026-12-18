@@ -1,0 +1,96 @@
+{
+  "parent": "M4",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "開始兩階段訓練",
+        "detail": "使用句向量編碼器與分類器作為輸入",
+        "input": "句向量編碼器、分類器",
+        "output": "預訓練編碼器",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "In stage one",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "預訓練編碼器",
+        "detail": "於 1M 無標籤訊息上，以關鍵字對齊 (Eq.4) 預訓練編碼器",
+        "input": "預訓練編碼器",
+        "output": "預訓練編碼器 (已更新)",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "Eq. (4)",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "附加分類器",
+        "detail": "將分類器接至預訓練編碼器",
+        "input": "預訓練編碼器 (已更新)",
+        "output": "含分類器的模型",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "attach clf",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "微調全部參數",
+        "detail": "在標記資料上，以完整 loss (Eq.4) 微調模型",
+        "input": "含分類器的模型",
+        "output": "訓練好的模型",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "Eq. (4)",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s3 的原文片段在章節 3.4 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.4",
+    "3.2",
+    "3.3"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1443,
+    "output_tokens": 1536,
+    "seconds": 3.79
+  },
+  "seconds": 3.79
+}

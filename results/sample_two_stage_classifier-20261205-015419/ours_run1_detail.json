@@ -1,0 +1,543 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "S1__s1",
+        "label": "小寫化訊息",
+        "detail": "把訊息全部轉成小寫",
+        "input": "原始客戶訊息",
+        "output": "小寫訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "lowercase every",
+        "unverified": false
+      },
+      {
+        "id": "S1__s2",
+        "label": "替換網址與電話",
+        "detail": "將 URL 與電話號碼換成特殊標記",
+        "input": "小寫訊息",
+        "output": "替換網址電話的訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "replace URLs",
+        "unverified": false
+      },
+      {
+        "id": "S1__s3",
+        "label": "校正常見錯字",
+        "detail": "利用字典修正常見拼寫錯誤",
+        "input": "替換網址電話的訊息",
+        "output": "校正錯字的訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "correct common",
+        "unverified": false
+      },
+      {
+        "id": "S1__s4",
+        "label": "子詞切分",
+        "detail": "以 BPE 詞表將訊息切成子詞 token",
+        "input": "校正錯字的訊息",
+        "output": "子詞 token 序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "split into sub",
+        "unverified": false
+      },
+      {
+        "id": "S1__s5",
+        "label": "長度規一化",
+        "detail": "超過 64 token 截斷，不足則填充",
+        "input": "子詞 token 序列",
+        "output": "清理後的子詞 token 序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "truncated, and",
+        "unverified": false
+      },
+      {
+        "id": "S2__s1",
+        "label": "Token 嵌入映射",
+        "detail": "將每個子詞 token 轉成向量 e_i",
+        "input": "子詞 token 序列",
+        "output": "token 嵌入序列",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "Each token $t_i$ is mapped to an embedding vector $e_i$",
+        "unverified": false
+      },
+      {
+        "id": "S2__s2",
+        "label": "計算 TF‑IDF 權重",
+        "detail": "根據 TF‑IDF 計算每個 token 的權重 w_i",
+        "input": "token 嵌入序列",
+        "output": "關鍵字權重序列 w_i",
+        "section": "3.2",
+        "equations": [
+          "1"
+        ],
+        "evidence": "compute a keyword weight for every token using its TF-IDF score",
+        "unverified": false
+      },
+      {
+        "id": "S2__s3",
+        "label": "Bidirectional GRU 編碼",
+        "detail": "使用雙向 GRU 產生上下文狀態 h_i",
+        "input": "token 嵌入序列",
+        "output": "上下文狀態序列 h_i",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "embeddings are passed through a two-layer bidirectional GRU to obtain contextual states $h_i$",
+        "unverified": false
+      },
+      {
+        "id": "S2__s4",
+        "label": "加權句子向量",
+        "detail": "以 w_i 為權重對 h_i 求和得到句子向量 s",
+        "input": "上下文狀態序列 h_i 與 關鍵字權重序列 w_i",
+        "output": "加權句子向量 s",
+        "section": "3.2",
+        "equations": [
+          "2"
+        ],
+        "evidence": "sentence vector is the keyword-weighted sum of these states",
+        "unverified": false
+      },
+      {
+        "id": "S3__s1",
+        "label": "線性層",
+        "detail": "將句子向量 s 乘以權重矩陣並加上偏置，得到 logits",
+        "input": "加權句子向量 s",
+        "output": "線性層輸出 (logits)",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "W s + b",
+        "unverified": false
+      },
+      {
+        "id": "S3__s2",
+        "label": "Softmax",
+        "detail": "對 logits 做 softmax，得到每個類別的機率",
+        "input": "線性層輸出 (logits)",
+        "output": "類別機率分佈",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "softmax(W s + b)",
+        "unverified": false
+      },
+      {
+        "id": "S4__s1",
+        "label": "開始：載入未訓練編碼器與未標記訊息",
+        "detail": "將未訓練的編碼器與未標記的訊息作為輸入",
+        "input": "未訓練的編碼器與未標記訊息",
+        "output": "未訓練的編碼器與未標記訊息",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "Two-Stage Training",
+        "unverified": false
+      },
+      {
+        "id": "S4__s2",
+        "label": "計算訊息前3關鍵字均值向量",
+        "detail": "對每則訊息取前3關鍵字，求其平均嵌入作為k_y",
+        "input": "未訓練的編碼器與未標記訊息",
+        "output": "關鍵字均值向量",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "mean embedding of the message's own top-3 keywords",
+        "unverified": false
+      },
+      {
+        "id": "S4__s3",
+        "label": "僅用關鍵字對齊損失預訓練編碼器",
+        "detail": "使用Eq(4)的關鍵字對齊項在未標記訊息上訓練編碼器",
+        "input": "關鍵字均值向量",
+        "output": "預訓練的編碼器",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "using only the keyword alignment term of Eq. (4)",
+        "unverified": false
+      },
+      {
+        "id": "S4__s4",
+        "label": "連接分類器",
+        "detail": "將第3.3節的輕量分類器接至預訓練編碼器",
+        "input": "預訓練的編碼器",
+        "output": "編碼器+分類器結構",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "we attach the classifier from Section 3.3",
+        "unverified": false
+      },
+      {
+        "id": "S4__s5",
+        "label": "全損失微調得到最終模型",
+        "detail": "在有標記資料上，用完整的Eq(4)微調全部參數",
+        "input": "編碼器+分類器結構",
+        "output": "訓練好的編碼器與輕量分類器",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "fine-tune all parameters on the labeled data with the full loss in Eq. (4)",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      [
+        "S1__s1",
+        "S1__s2"
+      ],
+      [
+        "S1__s2",
+        "S1__s3"
+      ],
+      [
+        "S1__s3",
+        "S1__s4"
+      ],
+      [
+        "S1__s4",
+        "S1__s5"
+      ],
+      [
+        "S2__s1",
+        "S2__s2"
+      ],
+      [
+        "S2__s1",
+        "S2__s3"
+      ],
+      [
+        "S2__s2",
+        "S2__s4"
+      ],
+      [
+        "S2__s3",
+        "S2__s4"
+      ],
+      [
+        "S3__s1",
+        "S3__s2"
+      ],
+      [
+        "S4__s1",
+        "S4__s2"
+      ],
+      [
+        "S4__s2",
+        "S4__s3"
+      ],
+      [
+        "S4__s3",
+        "S4__s4"
+      ],
+      [
+        "S4__s4",
+        "S4__s5"
+      ],
+      [
+        "S1__s5",
+        "S2__s1"
+      ],
+      [
+        "S2__s4",
+        "S3__s1"
+      ],
+      [
+        "S3__s2",
+        "S4__s1"
+      ]
+    ]
+  },
+  "charts": 5,
+  "syntax_error_charts": 0,
+  "unverified_charts": 0,
+  "avg_nodes_per_chart": 4.4,
+  "retries": 0,
+  "seconds": 99.41,
+  "wall_seconds": 102.42,
+  "usage": {
+    "calls": 5,
+    "input_tokens": 6521,
+    "output_tokens": 9752,
+    "seconds": 99.41
+  },
+  "syntax_error_rate": 0.0,
+  "total_tokens": 16273,
+  "metrics": {
+    "node_recall": 1.0,
+    "node_precision": 0.625,
+    "edge_precision": 0.6,
+    "edge_recall": 0.6667,
+    "citation_accuracy": 0.8,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 16,
+      "matched": 10,
+      "gold_edges": 9,
+      "pred_edges_between_matched": 10
+    },
+    "missing_gold": [],
+    "per_node": [
+      {
+        "pred": "S1__s1",
+        "pred_label": "小寫化訊息",
+        "gold": "g1",
+        "gold_label": "文字清理：小寫、替換網址電話、修正錯字",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S1__s2",
+        "pred_label": "替換網址與電話",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S1__s3",
+        "pred_label": "校正常見錯字",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S1__s4",
+        "pred_label": "子詞切分",
+        "gold": "g2",
+        "gold_label": "BPE 斷詞並截斷/補齊到 64 個 token",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S1__s5",
+        "pred_label": "長度規一化",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S2__s1",
+        "pred_label": "Token 嵌入映射",
+        "gold": "g3",
+        "gold_label": "每個 token 轉成詞向量",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s2",
+        "pred_label": "計算 TF‑IDF 權重",
+        "gold": "g4",
+        "gold_label": "用 TF-IDF 算每個 token 的關鍵字權重",
+        "pred_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s3",
+        "pred_label": "Bidirectional GRU 編碼",
+        "gold": "g5",
+        "gold_label": "雙向 GRU 取得上下文狀態",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s4",
+        "pred_label": "加權句子向量",
+        "gold": "g6",
+        "gold_label": "以關鍵字權重加總成句向量",
+        "pred_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S3__s1",
+        "pred_label": "線性層",
+        "gold": "g7",
+        "gold_label": "線性層 + softmax 算類別機率",
+        "pred_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S3__s2",
+        "pred_label": "Softmax",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S4__s1",
+        "pred_label": "開始：載入未訓練編碼器與未標記訊息",
+        "gold": "g9",
+        "gold_label": "第一階段：無標註資料上只用對齊項預訓練編碼器",
+        "pred_cite": [
+          "3.4",
+          []
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "S4__s2",
+        "pred_label": "計算訊息前3關鍵字均值向量",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S4__s3",
+        "pred_label": "僅用關鍵字對齊損失預訓練編碼器",
+        "gold": "g8",
+        "gold_label": "交叉熵 + 關鍵字對齊的損失",
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "S4__s4",
+        "pred_label": "連接分類器",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S4__s5",
+        "pred_label": "全損失微調得到最終模型",
+        "gold": "g10",
+        "gold_label": "第二階段：接上分類器，用完整損失微調",
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      }
+    ]
+  },
+  "node_recall": 1.0,
+  "node_precision": 0.625,
+  "edge_precision": 0.6,
+  "edge_recall": 0.6667,
+  "citation_accuracy": 0.8
+}

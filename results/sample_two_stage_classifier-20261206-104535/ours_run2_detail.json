@@ -1,0 +1,505 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "S1__s1",
+        "label": "小寫化",
+        "detail": "把訊息全部轉成小寫",
+        "input": "原始客戶訊息",
+        "output": "小寫訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "lowercase every",
+        "unverified": false
+      },
+      {
+        "id": "S1__s2",
+        "label": "替換 URL 與電話",
+        "detail": "將 URL 與電話號碼換成特殊標記",
+        "input": "小寫訊息",
+        "output": "替換後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "replace URLs",
+        "unverified": false
+      },
+      {
+        "id": "S1__s3",
+        "label": "校正常見錯別字",
+        "detail": "利用字典修正常見的拼寫錯誤",
+        "input": "替換後訊息",
+        "output": "校正後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "common typos",
+        "unverified": false
+      },
+      {
+        "id": "S1__s4",
+        "label": "BPE 分詞與長度調整",
+        "detail": "使用 BPE 切詞，並截斷或填充至固定長度",
+        "input": "校正後訊息",
+        "output": "清理後的子詞序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "sub-word token",
+        "unverified": false
+      },
+      {
+        "id": "S2__s1",
+        "label": "Token Embedding映射",
+        "detail": "將每個子詞映射成向量 e_i",
+        "input": "清理後的子詞序列",
+        "output": "token embedding 向量序列",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "Each token $t_i$ is mapped to an embedding vector $e_i$",
+        "unverified": false
+      },
+      {
+        "id": "S2__s2",
+        "label": "計算TF‑IDF權重",
+        "detail": "依 TF‑IDF 計算每個子詞的關鍵字權重 w_i",
+        "input": "清理後的子詞序列",
+        "output": "關鍵字權重 w_i",
+        "section": "3.2",
+        "equations": [
+          "1"
+        ],
+        "evidence": "We compute a keyword weight for every token using its TF‑IDF score",
+        "unverified": false
+      },
+      {
+        "id": "S2__s3",
+        "label": "Bidirectional GRU編碼",
+        "detail": "將 token embedding 經兩層雙向 GRU 得到上下文狀態 h_i",
+        "input": "token embedding 向量序列",
+        "output": "上下文狀態 h_i",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "passed through a two-layer bidirectional GRU to obtain contextual states",
+        "unverified": false
+      },
+      {
+        "id": "S2__s4",
+        "label": "關鍵字加權句子向量",
+        "detail": "使用權重 w_i 加權 h_i 並求和得到句子向量 s",
+        "input": "上下文狀態 h_i, 關鍵字權重 w_i",
+        "output": "關鍵字加權的句子向量",
+        "section": "3.2",
+        "equations": [
+          "2"
+        ],
+        "evidence": "The sentence vector is the keyword‑weighted sum of these states",
+        "unverified": false
+      },
+      {
+        "id": "S3__s1",
+        "label": "線性層 (計算 logits)",
+        "detail": "把句子向量乘以權重矩陣並加上偏置，得到未正規化分數",
+        "input": "關鍵字加權的句子向量",
+        "output": "logits",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "W s + b",
+        "unverified": false
+      },
+      {
+        "id": "S3__s2",
+        "label": "Softmax 取得機率",
+        "detail": "對 logits 做 softmax，得到每類的機率",
+        "input": "logits",
+        "output": "類別機率",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "softmax",
+        "unverified": false
+      },
+      {
+        "id": "S3__s3",
+        "label": "計算 Loss",
+        "detail": "使用交叉熵與關鍵字對齊項計算總損失",
+        "input": "類別機率, 關鍵字加權的句子向量",
+        "output": "Loss",
+        "section": "3.3",
+        "equations": [
+          "4"
+        ],
+        "evidence": "-log p_y",
+        "unverified": false
+      },
+      {
+        "id": "S3__s4",
+        "label": "輸出機率與標籤",
+        "detail": "把 softmax 結果作為機率，並依最高機率給出預測標籤",
+        "input": "類別機率",
+        "output": "類別機率與預測標籤",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "argmax",
+        "unverified": false
+      },
+      {
+        "id": "S4__s1",
+        "label": "Stage 1 預訓練編碼器",
+        "detail": "使用 Eq.4 的關鍵字對齊項在未標記訊息上訓練編碼器",
+        "input": "未標記訊息、關鍵字加權編碼器",
+        "output": "預訓練的編碼器",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "pre-train",
+        "unverified": false
+      },
+      {
+        "id": "S4__s2",
+        "label": "Stage 2 微調",
+        "detail": "接上 3.3 的分類器，並用完整的 Eq.4 在有標記資料上微調全部參數",
+        "input": "預訓練的編碼器",
+        "output": "訓練好的編碼器與分類器",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "fine-tune",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      [
+        "S1__s1",
+        "S1__s2"
+      ],
+      [
+        "S1__s2",
+        "S1__s3"
+      ],
+      [
+        "S1__s3",
+        "S1__s4"
+      ],
+      [
+        "S2__s1",
+        "S2__s2"
+      ],
+      [
+        "S2__s1",
+        "S2__s3"
+      ],
+      [
+        "S2__s2",
+        "S2__s4"
+      ],
+      [
+        "S2__s3",
+        "S2__s4"
+      ],
+      [
+        "S3__s1",
+        "S3__s2"
+      ],
+      [
+        "S3__s2",
+        "S3__s3"
+      ],
+      [
+        "S3__s3",
+        "S3__s4"
+      ],
+      [
+        "S4__s1",
+        "S4__s2"
+      ],
+      [
+        "S1__s4",
+        "S2__s1"
+      ],
+      [
+        "S2__s4",
+        "S3__s1"
+      ],
+      [
+        "S3__s4",
+        "S4__s1"
+      ]
+    ]
+  },
+  "charts": 5,
+  "syntax_error_charts": 0,
+  "unverified_charts": 0,
+  "avg_nodes_per_chart": 4.2,
+  "retries": 0,
+  "seconds": 102.51,
+  "wall_seconds": 102.52,
+  "usage": {
+    "calls": 5,
+    "input_tokens": 6199,
+    "output_tokens": 8436,
+    "seconds": 102.51
+  },
+  "syntax_error_rate": 0.0,
+  "total_tokens": 14635,
+  "match": {
+    "S1__s1": "g1",
+    "S1__s4": "g2",
+    "S2__s1": "g3",
+    "S2__s2": "g4",
+    "S2__s3": "g5",
+    "S2__s4": "g6",
+    "S3__s1": "g7",
+    "S3__s3": "g8",
+    "S4__s1": "g9",
+    "S4__s2": "g10"
+  },
+  "metrics": {
+    "node_recall": 1.0,
+    "node_precision": 0.7143,
+    "edge_precision": 0.9,
+    "edge_recall": 1.0,
+    "citation_accuracy": 1.0,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 14,
+      "matched": 10,
+      "gold_edges": 9,
+      "pred_edges_between_matched": 10
+    },
+    "missing_gold": [],
+    "per_node": [
+      {
+        "pred": "S1__s1",
+        "pred_label": "小寫化",
+        "gold": "g1",
+        "gold_label": "文字清理：小寫、替換網址電話、修正錯字",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S1__s2",
+        "pred_label": "替換 URL 與電話",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S1__s3",
+        "pred_label": "校正常見錯別字",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S1__s4",
+        "pred_label": "BPE 分詞與長度調整",
+        "gold": "g2",
+        "gold_label": "BPE 斷詞並截斷/補齊到 64 個 token",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s1",
+        "pred_label": "Token Embedding映射",
+        "gold": "g3",
+        "gold_label": "每個 token 轉成詞向量",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s2",
+        "pred_label": "計算TF‑IDF權重",
+        "gold": "g4",
+        "gold_label": "用 TF-IDF 算每個 token 的關鍵字權重",
+        "pred_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s3",
+        "pred_label": "Bidirectional GRU編碼",
+        "gold": "g5",
+        "gold_label": "雙向 GRU 取得上下文狀態",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S2__s4",
+        "pred_label": "關鍵字加權句子向量",
+        "gold": "g6",
+        "gold_label": "以關鍵字權重加總成句向量",
+        "pred_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S3__s1",
+        "pred_label": "線性層 (計算 logits)",
+        "gold": "g7",
+        "gold_label": "線性層 + softmax 算類別機率",
+        "pred_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S3__s2",
+        "pred_label": "Softmax 取得機率",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S3__s3",
+        "pred_label": "計算 Loss",
+        "gold": "g8",
+        "gold_label": "交叉熵 + 關鍵字對齊的損失",
+        "pred_cite": [
+          "3.3",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S3__s4",
+        "pred_label": "輸出機率與標籤",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S4__s1",
+        "pred_label": "Stage 1 預訓練編碼器",
+        "gold": "g9",
+        "gold_label": "第一階段：無標註資料上只用對齊項預訓練編碼器",
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "S4__s2",
+        "pred_label": "Stage 2 微調",
+        "gold": "g10",
+        "gold_label": "第二階段：接上分類器，用完整損失微調",
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      }
+    ]
+  },
+  "node_recall": 1.0,
+  "node_precision": 0.7143,
+  "edge_precision": 0.9,
+  "edge_recall": 1.0,
+  "citation_accuracy": 1.0
+}

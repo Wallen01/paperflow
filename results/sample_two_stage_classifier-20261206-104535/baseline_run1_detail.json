@@ -1,0 +1,559 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "A",
+        "label": "原始客戶訊息 (§3",
+        "section": "3",
+        "equations": []
+      },
+      {
+        "id": "B",
+        "label": "將訊息轉為小寫 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "C",
+        "label": "將 URL 與電話號碼替換為特殊標記 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "D",
+        "label": "使用 2,000 常見錯字字典校正錯字 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "E",
+        "label": "使用 16k BPE 詞彙表切分為子詞 Token (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "F",
+        "label": "截斷長度 >64 Token，或補零至 64 Token (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "G",
+        "label": "得到固定長度 Token 序列 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "H",
+        "label": "映射每個 Token 到嵌入向量 e_i (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "I",
+        "label": "計算 TF‑IDF 權重 w_i，公式 (1) (§3.2, 式 1",
+        "section": "3.2",
+        "equations": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "id": "J",
+        "label": "雙向 GRU 兩層取得上下文狀態 h_i (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "K",
+        "label": "根據權重 w_i 加權求和得到句子向量 s，公式 (2) (§3.2, 式 2",
+        "section": "3.2",
+        "equations": [
+          "2",
+          "2"
+        ]
+      },
+      {
+        "id": "L",
+        "label": "線性層 + Softmax 取得類別機率 p，公式 (3) (§3.3, 式 3",
+        "section": "3.3",
+        "equations": [
+          "3",
+          "3"
+        ]
+      },
+      {
+        "id": "M",
+        "label": "計算損失 𝓛 = -log p_y + λ‖s‑k_y‖²，公式 (4) (§3.3, 式 4",
+        "section": "3.3",
+        "equations": [
+          "4",
+          "4"
+        ]
+      },
+      {
+        "id": "N",
+        "label": "階段一：使用 1M 未標記訊息預訓練編碼器 (§3.4",
+        "section": "3.4",
+        "equations": []
+      },
+      {
+        "id": "O",
+        "label": "僅使用關鍵字對齊項 (k_y 為訊息前 3 個關鍵字平均嵌入) (§3.4",
+        "section": "3.4",
+        "equations": []
+      },
+      {
+        "id": "P",
+        "label": "更新編碼器參數 (GRU) (§3.4",
+        "section": "3.4",
+        "equations": []
+      },
+      {
+        "id": "Q",
+        "label": "階段二：附加分類器，使用標記資料微調 (§3.4",
+        "section": "3.4",
+        "equations": []
+      },
+      {
+        "id": "R",
+        "label": "使用完整損失式 (4) 進行梯度下降 (Adam, lr=2e-4, 10 epoch) (§3.4",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ]
+      },
+      {
+        "id": "S",
+        "label": "保存驗證 macro‑F1 最高的 checkpoint (§3.4",
+        "section": "3.4",
+        "equations": []
+      }
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "E",
+        "F"
+      ],
+      [
+        "F",
+        "G"
+      ],
+      [
+        "G",
+        "H"
+      ],
+      [
+        "H",
+        "I"
+      ],
+      [
+        "I",
+        "J"
+      ],
+      [
+        "J",
+        "K"
+      ],
+      [
+        "K",
+        "L"
+      ],
+      [
+        "L",
+        "M"
+      ],
+      [
+        "M",
+        "N"
+      ],
+      [
+        "N",
+        "O"
+      ],
+      [
+        "O",
+        "P"
+      ],
+      [
+        "P",
+        "Q"
+      ],
+      [
+        "Q",
+        "R"
+      ],
+      [
+        "R",
+        "S"
+      ]
+    ]
+  },
+  "mermaid": "flowchart TD\n    A[原始客戶訊息 (§3)] --> B[將訊息轉為小寫 (§3.1)]\n    B --> C[將 URL 與電話號碼替換為特殊標記 (§3.1)]\n    C --> D[使用 2,000 常見錯字字典校正錯字 (§3.1)]\n    D --> E[使用 16k BPE 詞彙表切分為子詞 Token (§3.1)]\n    E --> F[截斷長度 >64 Token，或補零至 64 Token (§3.1)]\n    F --> G[得到固定長度 Token 序列 (§3.1)]\n\n    G --> H[映射每個 Token 到嵌入向量 e_i (§3.2)]\n    H --> I[計算 TF‑IDF 權重 w_i，公式 (1) (§3.2, 式 1)]\n    I --> J[雙向 GRU 兩層取得上下文狀態 h_i (§3.2)]\n    J --> K[根據權重 w_i 加權求和得到句子向量 s，公式 (2) (§3.2, 式 2)]\n\n    K --> L[線性層 + Softmax 取得類別機率 p，公式 (3) (§3.3, 式 3)]\n    L --> M[計算損失 𝓛 = -log p_y + λ‖s‑k_y‖²，公式 (4) (§3.3, 式 4)]\n\n    M --> N[階段一：使用 1M 未標記訊息預訓練編碼器 (§3.4)]\n    N --> O[僅使用關鍵字對齊項 (k_y 為訊息前 3 個關鍵字平均嵌入) (§3.4)]\n    O --> P[更新編碼器參數 (GRU) (§3.4)]\n\n    P --> Q[階段二：附加分類器，使用標記資料微調 (§3.4)]\n    Q --> R[使用完整損失式 (4) 進行梯度下降 (Adam, lr=2e-4, 10 epoch) (§3.4)]\n    R --> S[保存驗證 macro‑F1 最高的 checkpoint (§3.4)]",
+  "charts": 1,
+  "syntax_error_charts": 1,
+  "syntax_errors": [
+    "第 2 行：節點 A 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 3 行：節點 C 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 4 行：節點 D 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 5 行：節點 E 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 6 行：節點 F 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 7 行：節點 G 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 8 行：節點 H 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 9 行：節點 I 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 10 行：節點 J 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 11 行：節點 K 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 12 行：節點 L 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 13 行：節點 M 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 14 行：節點 N 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 15 行：節點 O 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 16 行：節點 P 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 17 行：節點 Q 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 18 行：節點 R 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 19 行：節點 S 的標籤含有特殊符號 ()，沒有加引號會破圖"
+  ],
+  "avg_nodes_per_chart": 19,
+  "seconds": 4.15,
+  "usage": {
+    "calls": 1,
+    "input_tokens": 880,
+    "output_tokens": 1705,
+    "seconds": 4.15
+  },
+  "syntax_error_rate": 1.0,
+  "total_tokens": 2585,
+  "match": {
+    "B": "g1",
+    "E": "g2",
+    "H": "g3",
+    "I": "g4",
+    "J": "g5",
+    "K": "g6",
+    "L": "g7",
+    "M": "g8",
+    "N": "g9",
+    "Q": "g10"
+  },
+  "metrics": {
+    "node_recall": 1.0,
+    "node_precision": 0.5263,
+    "edge_precision": 0.7778,
+    "edge_recall": 0.7778,
+    "citation_accuracy": 0.8,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 19,
+      "matched": 10,
+      "gold_edges": 9,
+      "pred_edges_between_matched": 9
+    },
+    "missing_gold": [],
+    "per_node": [
+      {
+        "pred": "A",
+        "pred_label": "原始客戶訊息 (§3",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "B",
+        "pred_label": "將訊息轉為小寫 (§3.1",
+        "gold": "g1",
+        "gold_label": "文字清理：小寫、替換網址電話、修正錯字",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "C",
+        "pred_label": "將 URL 與電話號碼替換為特殊標記 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "D",
+        "pred_label": "使用 2,000 常見錯字字典校正錯字 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "E",
+        "pred_label": "使用 16k BPE 詞彙表切分為子詞 Token (§3.1",
+        "gold": "g2",
+        "gold_label": "BPE 斷詞並截斷/補齊到 64 個 token",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "F",
+        "pred_label": "截斷長度 >64 Token，或補零至 64 Token (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "G",
+        "pred_label": "得到固定長度 Token 序列 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "H",
+        "pred_label": "映射每個 Token 到嵌入向量 e_i (§3.2",
+        "gold": "g3",
+        "gold_label": "每個 token 轉成詞向量",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "I",
+        "pred_label": "計算 TF‑IDF 權重 w_i，公式 (1) (§3.2, 式 1",
+        "gold": "g4",
+        "gold_label": "用 TF-IDF 算每個 token 的關鍵字權重",
+        "pred_cite": [
+          "3.2",
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "J",
+        "pred_label": "雙向 GRU 兩層取得上下文狀態 h_i (§3.2",
+        "gold": "g5",
+        "gold_label": "雙向 GRU 取得上下文狀態",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "K",
+        "pred_label": "根據權重 w_i 加權求和得到句子向量 s，公式 (2) (§3.2, 式 2",
+        "gold": "g6",
+        "gold_label": "以關鍵字權重加總成句向量",
+        "pred_cite": [
+          "3.2",
+          [
+            "2",
+            "2"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "L",
+        "pred_label": "線性層 + Softmax 取得類別機率 p，公式 (3) (§3.3, 式 3",
+        "gold": "g7",
+        "gold_label": "線性層 + softmax 算類別機率",
+        "pred_cite": [
+          "3.3",
+          [
+            "3",
+            "3"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M",
+        "pred_label": "計算損失 𝓛 = -log p_y + λ‖s‑k_y‖²，公式 (4) (§3.3, 式 4",
+        "gold": "g8",
+        "gold_label": "交叉熵 + 關鍵字對齊的損失",
+        "pred_cite": [
+          "3.3",
+          [
+            "4",
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "N",
+        "pred_label": "階段一：使用 1M 未標記訊息預訓練編碼器 (§3.4",
+        "gold": "g9",
+        "gold_label": "第一階段：無標註資料上只用對齊項預訓練編碼器",
+        "pred_cite": [
+          "3.4",
+          []
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "O",
+        "pred_label": "僅使用關鍵字對齊項 (k_y 為訊息前 3 個關鍵字平均嵌入) (§3.4",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.4",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "P",
+        "pred_label": "更新編碼器參數 (GRU) (§3.4",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.4",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "Q",
+        "pred_label": "階段二：附加分類器，使用標記資料微調 (§3.4",
+        "gold": "g10",
+        "gold_label": "第二階段：接上分類器，用完整損失微調",
+        "pred_cite": [
+          "3.4",
+          []
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "R",
+        "pred_label": "使用完整損失式 (4) 進行梯度下降 (Adam, lr=2e-4, 10 epoch) (§3.4",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S",
+        "pred_label": "保存驗證 macro‑F1 最高的 checkpoint (§3.4",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.4",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      }
+    ]
+  },
+  "node_recall": 1.0,
+  "node_precision": 0.5263,
+  "edge_precision": 0.7778,
+  "edge_recall": 0.7778,
+  "citation_accuracy": 0.8
+}

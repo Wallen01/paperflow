@@ -1,0 +1,74 @@
+{
+  "parent": "M2",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "步驟 1：Each token $t_i$ is mapp",
+        "detail": "Each token $t_i$ is mapped to an embedding vector $e_i$.",
+        "input": "Data Preprocessing 的結果",
+        "output": "步驟 1 的結果",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "Each token $t_i$ is mapped to an embedding",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "步驟 2：The token embeddings are",
+        "detail": "The token embeddings are passed through a two-layer bidirectional GRU to obtain contextual states $h_i$.",
+        "input": "步驟 1 的結果",
+        "output": "步驟 2 的結果",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "The token embeddings are passed through a two-layer",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "步驟 3：Using Eq.",
+        "detail": "Using Eq.",
+        "input": "步驟 2 的結果",
+        "output": "Keyword-Weighted Sentence Encoding 的結果",
+        "section": "3.2",
+        "equations": [
+          "1"
+        ],
+        "evidence": "Using Eq. (1) as weights lets informative words",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.2"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+  },
+  "seconds": 0.0
+}

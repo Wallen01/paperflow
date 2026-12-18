@@ -1,0 +1,751 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "start",
+        "label": "開始]):::start",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "load_corpus",
+        "label": "載入預訓練語料 (BooksCorpus、Wikipedia) (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "tokenize",
+        "label": "進行 WordPiece 分詞 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "pack_seq",
+        "label": "組合輸入序列：加入 [CLS]、[SEP]、段落嵌入與位置嵌入 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "mask_select",
+        "label": "隨機選取 15% 位置作為 Mask (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "mask_replace",
+        "label": "對每個選取位置執行：",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "80",
+        "label": "% 換成 [MASK]、10% 換成隨機詞、10% 保持原詞 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "bert_encode",
+        "label": "通過 BERT Transformer Encoder (L 層) (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "mlm_collect",
+        "label": "收集被 Mask 位置的隱藏向量 T_i (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "mlm_softmax",
+        "label": "將 T_i 輸入詞彙 Softmax 予以預測 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "mlm_loss",
+        "label": "計算交叉熵損失 L_MLM (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "nsp_collect",
+        "label": "取 [CLS] 隱藏向量 C (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "nsp_classifier",
+        "label": "將 C 輸入二元分類器 (IsNext / NotNext) (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "nsp_loss",
+        "label": "計算二元交叉熵損失 L_NSP (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "total_loss",
+        "label": "合併損失 L = L_MLM + L_NSP (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "optimizer",
+        "label": "以梯度下降更新所有參數 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "load_pretrained",
+        "label": "載入預訓練好的參數 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "task_data",
+        "label": "載入下游任務資料（單句或句對） (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "task_pack",
+        "label": "構建輸入序列：加入 [CLS]、[SEP]、段落與位置嵌入 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "bert_forward",
+        "label": "通過 BERT Encoder (保持相同結構) (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "cls_extract",
+        "label": "取 [CLS] 隱藏向量 C (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "cls_classifier",
+        "label": "將 C 輸入任務特定分類層 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "cls_loss",
+        "label": "計算分類損失 L_cls (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "token_extract",
+        "label": "取所有 Token 隱藏向量 T_i (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "token_classifier",
+        "label": "將 T_i 輸入任務特定 Token 層 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "token_loss",
+        "label": "計算 Token 任務損失 L_tok (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "task_loss",
+        "label": "合併損失 L_task (視任務而定) (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "fin_optimizer",
+        "label": "以梯度下降微調所有參數 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "end",
+        "label": "結束]):::end",
+        "section": "",
+        "equations": []
+      }
+    ],
+    "edges": [
+      [
+        "start",
+        "load_corpus"
+      ],
+      [
+        "load_corpus",
+        "tokenize"
+      ],
+      [
+        "tokenize",
+        "pack_seq"
+      ],
+      [
+        "pack_seq",
+        "mask_select"
+      ],
+      [
+        "mask_select",
+        "mask_replace"
+      ],
+      [
+        "mask_replace",
+        "bert_encode"
+      ],
+      [
+        "bert_encode",
+        "mlm_collect"
+      ],
+      [
+        "mlm_collect",
+        "mlm_softmax"
+      ],
+      [
+        "mlm_softmax",
+        "mlm_loss"
+      ],
+      [
+        "bert_encode",
+        "nsp_collect"
+      ],
+      [
+        "nsp_collect",
+        "nsp_classifier"
+      ],
+      [
+        "nsp_classifier",
+        "nsp_loss"
+      ],
+      [
+        "mlm_loss",
+        "total_loss"
+      ],
+      [
+        "nsp_loss",
+        "total_loss"
+      ],
+      [
+        "total_loss",
+        "optimizer"
+      ],
+      [
+        "optimizer",
+        "load_pretrained"
+      ],
+      [
+        "load_pretrained",
+        "task_data"
+      ],
+      [
+        "task_data",
+        "task_pack"
+      ],
+      [
+        "task_pack",
+        "bert_forward"
+      ],
+      [
+        "bert_forward",
+        "cls_extract"
+      ],
+      [
+        "cls_extract",
+        "cls_classifier"
+      ],
+      [
+        "cls_classifier",
+        "cls_loss"
+      ],
+      [
+        "bert_forward",
+        "token_extract"
+      ],
+      [
+        "token_extract",
+        "token_classifier"
+      ],
+      [
+        "token_classifier",
+        "token_loss"
+      ],
+      [
+        "cls_loss",
+        "task_loss"
+      ],
+      [
+        "token_loss",
+        "task_loss"
+      ],
+      [
+        "task_loss",
+        "fin_optimizer"
+      ],
+      [
+        "fin_optimizer",
+        "end"
+      ]
+    ]
+  },
+  "mermaid": "flowchart TD\n    %% ==============================\n    %% 主流程\n    %% ==============================\n    start([開始]):::start\n\n    %% ------------------------------\n    %% 1. 預訓練階段 (§3.1)\n    %% ------------------------------\n    subgraph pretrain[預訓練 BERT (§3.1)]\n        direction TB\n        load_corpus[載入預訓練語料 (BooksCorpus、Wikipedia) (§3.1)]\n        tokenize[進行 WordPiece 分詞 (§3.1)]\n        pack_seq[組合輸入序列：加入 [CLS]、[SEP]、段落嵌入與位置嵌入 (§3.1)]\n        mask_select[隨機選取 15% 位置作為 Mask (§3.1)]\n        mask_replace[對每個選取位置執行：\n            80% 換成 [MASK]、10% 換成隨機詞、10% 保持原詞 (§3.1)] \n        bert_encode[通過 BERT Transformer Encoder (L 層) (§3.1)]\n        %% MLM 流程\n        mlm_collect[收集被 Mask 位置的隱藏向量 T_i (§3.1)]\n        mlm_softmax[將 T_i 輸入詞彙 Softmax 予以預測 (§3.1)]\n        mlm_loss[計算交叉熵損失 L_MLM (§3.1)]\n        %% NSP 流程\n        nsp_collect[取 [CLS] 隱藏向量 C (§3.1)]\n        nsp_classifier[將 C 輸入二元分類器 (IsNext / NotNext) (§3.1)]\n        nsp_loss[計算二元交叉熵損失 L_NSP (§3.1)]\n        %% 損失合併與參數更新\n        total_loss[合併損失 L = L_MLM + L_NSP (§3.1)]\n        optimizer[以梯度下降更新所有參數 (§3.1)]\n    end\n\n    %% ------------------------------\n    %% 2. 微調階段 (§3.2)\n    %% ------------------------------\n    subgraph finetune[微調 BERT (§3.2)]\n        direction TB\n        load_pretrained[載入預訓練好的參數 (§3.2)]\n        task_data[載入下游任務資料（單句或句對） (§3.2)]\n        task_pack[構建輸入序列：加入 [CLS]、[SEP]、段落與位置嵌入 (§3.2)]\n        bert_forward[通過 BERT Encoder (保持相同結構) (§3.2)]\n        %% 分類任務\n        cls_extract[取 [CLS] 隱藏向量 C (§3.2)]\n        cls_classifier[將 C 輸入任務特定分類層 (§3.2)]\n        cls_loss[計算分類損失 L_cls (§3.2)]\n        %% Token 級任務\n        token_extract[取所有 Token 隱藏向量 T_i (§3.2)]\n        token_classifier[將 T_i 輸入任務特定 Token 層 (§3.2)]\n        token_loss[計算 Token 任務損失 L_tok (§3.2)]\n        %% 損失合併與參數更新\n        task_loss[合併損失 L_task (視任務而定) (§3.2)]\n        fin_optimizer[以梯度下降微調所有參數 (§3.2)]\n    end\n\n    %% ==============================\n    %% 連接流程\n    %% ==============================\n    start --> load_corpus\n    load_corpus --> tokenize --> pack_seq --> mask_select --> mask_replace --> bert_encode\n    bert_encode --> mlm_collect --> mlm_softmax --> mlm_loss\n    bert_encode --> nsp_collect --> nsp_classifier --> nsp_loss\n    mlm_loss --> total_loss\n    nsp_loss --> total_loss\n    total_loss --> optimizer --> load_pretrained\n\n    load_pretrained --> task_data --> task_pack --> bert_forward\n    bert_forward --> cls_extract --> cls_classifier --> cls_loss\n    bert_forward --> token_extract --> token_classifier --> token_loss\n    cls_loss --> task_loss\n    token_loss --> task_loss\n    task_loss --> fin_optimizer --> end([結束]):::end\n\n    classDef start fill:#bbf,stroke:#333,stroke-width:2px;\n    classDef end fill:#bfb,stroke:#333,stroke-width:2px;",
+  "charts": 1,
+  "syntax_error_charts": 1,
+  "syntax_errors": [
+    "第 5 行：節點 load_corpus 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 6 行：節點 tokenize 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 7 行：節點 pack_seq 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 8 行：節點 mask_select 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 9 行：節點 mask_replace 的括號沒有關上（缺少 ']'）",
+    "第 10 行：看不懂這段 『% 換成 [MASK]、10% 換成隨機詞、10%』",
+    "第 11 行：節點 bert_encode 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 12 行：節點 mlm_collect 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 13 行：節點 mlm_softmax 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 14 行：節點 mlm_loss 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 15 行：節點 nsp_collect 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 16 行：節點 nsp_classifier 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 17 行：節點 nsp_loss 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 18 行：節點 total_loss 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 19 行：節點 optimizer 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 23 行：節點 load_pretrained 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 24 行：節點 task_data 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 25 行：節點 task_pack 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 26 行：節點 bert_forward 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 27 行：節點 cls_extract 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 28 行：節點 cls_classifier 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 29 行：節點 cls_loss 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 30 行：節點 token_extract 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 31 行：節點 token_classifier 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 32 行：節點 token_loss 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 33 行：節點 task_loss 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 34 行：節點 fin_optimizer 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 48 行：節點名稱 'end' 是 Mermaid 保留字，會破圖"
+  ],
+  "avg_nodes_per_chart": 29,
+  "seconds": 26.51,
+  "usage": {
+    "calls": 1,
+    "input_tokens": 2174,
+    "output_tokens": 1423,
+    "seconds": 26.51
+  },
+  "syntax_error_rate": 1.0,
+  "total_tokens": 3597,
+  "match": {
+    "load_corpus": "g1",
+    "tokenize": "g3",
+    "mask_select": "g4",
+    "pack_seq": "g5",
+    "bert_encode": "g6",
+    "mlm_loss": "g7",
+    "nsp_classifier": "g8",
+    "load_pretrained": "g9",
+    "fin_optimizer": "g10"
+  },
+  "metrics": {
+    "node_recall": 0.9,
+    "node_precision": 0.3103,
+    "edge_precision": 0.5556,
+    "edge_recall": 0.5,
+    "citation_accuracy": 0.3333,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 29,
+      "matched": 9,
+      "gold_edges": 10,
+      "pred_edges_between_matched": 9
+    },
+    "missing_gold": [
+      "g2"
+    ],
+    "per_node": [
+      {
+        "pred": "start",
+        "pred_label": "開始]):::start",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "load_corpus",
+        "pred_label": "載入預訓練語料 (BooksCorpus、Wikipedia) (§3.1",
+        "gold": "g1",
+        "gold_label": "從 BooksCorpus 和英文維基百科準備文件級預訓練語料",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "tokenize",
+        "pred_label": "進行 WordPiece 分詞 (§3.1",
+        "gold": "g3",
+        "gold_label": "WordPiece 斷詞，開頭加 [CLS]、兩句之間加 [SEP]",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "input-output-representations",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "pack_seq",
+        "pred_label": "組合輸入序列：加入 [CLS]、[SEP]、段落嵌入與位置嵌入 (§3.1",
+        "gold": "g5",
+        "gold_label": "token、segment、position 三種嵌入相加成輸入表示",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "input-output-representations",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "mask_select",
+        "pred_label": "隨機選取 15% 位置作為 Mask (§3.1",
+        "gold": "g4",
+        "gold_label": "隨機選 15% 的 token：80% 換成 [MASK]、10% 換隨機詞、10% 不變",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "mask_replace",
+        "pred_label": "對每個選取位置執行：",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "80",
+        "pred_label": "% 換成 [MASK]、10% 換成隨機詞、10% 保持原詞 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "bert_encode",
+        "pred_label": "通過 BERT Transformer Encoder (L 層) (§3.1",
+        "gold": "g6",
+        "gold_label": "多層雙向 Transformer 編碼器算出每個 token 的隱藏向量",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "model-architecture",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "mlm_collect",
+        "pred_label": "收集被 Mask 位置的隱藏向量 T_i (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "mlm_softmax",
+        "pred_label": "將 T_i 輸入詞彙 Softmax 予以預測 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "mlm_loss",
+        "pred_label": "計算交叉熵損失 L_MLM (§3.1",
+        "gold": "g7",
+        "gold_label": "用被遮住位置的向量 T_i 預測原本的 token（交叉熵）",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "nsp_collect",
+        "pred_label": "取 [CLS] 隱藏向量 C (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "nsp_classifier",
+        "pred_label": "將 C 輸入二元分類器 (IsNext / NotNext) (§3.1",
+        "gold": "g8",
+        "gold_label": "用 [CLS] 的向量 C 判斷 B 是不是 A 的下一句",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "task-2-next-sentence-prediction-nsp",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "nsp_loss",
+        "pred_label": "計算二元交叉熵損失 L_NSP (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "total_loss",
+        "pred_label": "合併損失 L = L_MLM + L_NSP (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "optimizer",
+        "pred_label": "以梯度下降更新所有參數 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "load_pretrained",
+        "pred_label": "載入預訓練好的參數 (§3.2",
+        "gold": "g9",
+        "gold_label": "用預訓練參數初始化，依任務接上輸入格式和輸出層",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "task_data",
+        "pred_label": "載入下游任務資料（單句或句對） (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "task_pack",
+        "pred_label": "構建輸入序列：加入 [CLS]、[SEP]、段落與位置嵌入 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "bert_forward",
+        "pred_label": "通過 BERT Encoder (保持相同結構) (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "cls_extract",
+        "pred_label": "取 [CLS] 隱藏向量 C (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "cls_classifier",
+        "pred_label": "將 C 輸入任務特定分類層 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "cls_loss",
+        "pred_label": "計算分類損失 L_cls (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "token_extract",
+        "pred_label": "取所有 Token 隱藏向量 T_i (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "token_classifier",
+        "pred_label": "將 T_i 輸入任務特定 Token 層 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "token_loss",
+        "pred_label": "計算 Token 任務損失 L_tok (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "task_loss",
+        "pred_label": "合併損失 L_task (視任務而定) (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "fin_optimizer",
+        "pred_label": "以梯度下降微調所有參數 (§3.2",
+        "gold": "g10",
+        "gold_label": "用下游任務的標註資料端到端微調所有參數",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "end",
+        "pred_label": "結束]):::end",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      }
+    ]
+  },
+  "node_recall": 0.9,
+  "node_precision": 0.3103,
+  "edge_precision": 0.5556,
+  "edge_recall": 0.5,
+  "citation_accuracy": 0.3333
+}

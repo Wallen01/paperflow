@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "id": "M1__s1",
+      "label": "小寫化",
+      "detail": "將所有字母轉為小寫",
+      "input": "原始客戶訊息",
+      "output": "小寫訊息",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "lowercase every",
+      "unverified": false
+    },
+    {
+      "id": "M1__s2",
+      "label": "取代網址/電話",
+      "detail": "把網址與電話換成特殊標記",
+      "input": "小寫訊息",
+      "output": "取代後訊息",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "replace URLs",
+      "unverified": false
+    },
+    {
+      "id": "M1__s3",
+      "label": "糾正錯字",
+      "detail": "利用字典修正常見拼寫錯誤",
+      "input": "取代後訊息",
+      "output": "糾正後訊息",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "correct common",
+      "unverified": false
+    },
+    {
+      "id": "M1__s4",
+      "label": "子詞切分",
+      "detail": "用 BPE 字彙表切成子詞",
+      "input": "糾正後訊息",
+      "output": "子詞序列",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "split into sub-",
+      "unverified": false
+    },
+    {
+      "id": "M1__s5",
+      "label": "長度裁剪與填充",
+      "detail": "超過 64 截斷，不足則填充至固定長度",
+      "input": "子詞序列",
+      "output": "清潔且分詞的訊息序列",
+      "section": "3.1",
+      "equations": [],
+      "evidence": "Messages longer",
+      "unverified": false
+    },
+    {
+      "id": "M2__s1",
+      "label": "Token Embedding",
+      "detail": "將每個 token 映射到嵌入向量",
+      "input": "清潔且分詞的訊息序列",
+      "output": "token embedding 向量",
+      "section": "3.2",
+      "equations": [],
+      "evidence": "Each token $t_i$ is mapped to an embedding vector $e_i$.",
+      "unverified": false
+    },
+    {
+      "id": "M2__s2",
+      "label": "Compute TF‑IDF Weights",
+      "detail": "使用 TF‑IDF 計算每個 token 的權重 w_i",
+      "input": "token embedding 向量",
+      "output": "keyword weights w_i",
+      "section": "3.2",
+      "equations": [
+        "1"
+      ],
+      "evidence": "w_i = \\frac{\\text{tfidf}(t_i)}{\\sum_j \\text{tfidf}(t_j)}",
+      "unverified": false
+    },
+    {
+      "id": "M2__s3",
+      "label": "Bidirectional GRU",
+      "detail": "雙向 GRU 產生上下文狀態 h_i",
+      "input": "token embedding 向量",
+      "output": "contextual states h_i",
+      "section": "3.2",
+      "equations": [],
+      "evidence": "The token embeddings are passed through a two-layer bidirectional GRU to obtain contextual states $h_i$.",
+      "unverified": false
+    },
+    {
+      "id": "M2__s4",
+      "label": "Keyword‑Weighted Sum",
+      "detail": "以 w_i 加權求和 h_i，得到句子向量",
+      "input": "contextual states h_i 與 keyword weights w_i",
+      "output": "關鍵字加權的句子向量",
+      "section": "3.2",
+      "equations": [
+        "2"
+      ],
+      "evidence": "s = \\sum_i w_i \\; h_i",
+      "unverified": false
+    },
+    {
+      "id": "M3__s1",
+      "label": "取得句子向量",
+      "detail": "從關鍵字加權的方式得到句子向量 s",
+      "input": "關鍵字加權的句子向量",
+      "output": "句子向量 s",
+      "section": "3.2",
+      "equations": [
+        "2"
+      ],
+      "evidence": "sentence vector $s$",
+      "unverified": false
+    },
+    {
+      "id": "M3__s2",
+      "label": "線性層映射",
+      "detail": "將句子向量乘以權重加偏置得到 logits",
+      "input": "句子向量 s",
+      "output": "logits $W s + b$",
+      "section": "3.3",
+      "equations": [
+        "3"
+      ],
+      "evidence": "single linear layer",
+      "unverified": false
+    },
+    {
+      "id": "M3__s3",
+      "label": "Softmax 取得機率",
+      "detail": "對 logits 做 softmax，得到類別機率分佈",
+      "input": "logits $W s + b$",
+      "output": "類別機率分佈",
+      "section": "3.3",
+      "equations": [
+        "3"
+      ],
+      "evidence": "softmax",
+      "unverified": false
+    },
+    {
+      "id": "M4__s1",
+      "label": "第一階段預訓練編碼器",
+      "detail": "使用關鍵字對齊項在未標記訊息上預訓練編碼器，使相似關鍵字的訊息向量靠近。",
+      "input": "未標記訊息與關鍵字",
+      "output": "預訓練的編碼器",
+      "section": "3.4",
+      "equations": [
+        "4"
+      ],
+      "evidence": "pre‑train the encoder ... using only the keyword alignment term of Eq. (4)",
+      "unverified": false
+    },
+    {
+      "id": "M4__s2",
+      "label": "第二階段微調分類器",
+      "detail": "將分類器接上並在標記資料上以完整損失微調全部參數，得到最終模型。",
+      "input": "預訓練的編碼器與標記資料",
+      "output": "訓練好的編碼器與分類器",
+      "section": "3.4",
+      "equations": [
+        "4"
+      ],
+      "evidence": "stage two, we attach the classifier ... fine‑tune ... with the full loss in Eq. (4)",
+      "unverified": false
+    }
+  ],
+  "edges": [
+    [
+      "M1__s1",
+      "M1__s2"
+    ],
+    [
+      "M1__s2",
+      "M1__s3"
+    ],
+    [
+      "M1__s3",
+      "M1__s4"
+    ],
+    [
+      "M1__s4",
+      "M1__s5"
+    ],
+    [
+      "M2__s1",
+      "M2__s2"
+    ],
+    [
+      "M2__s2",
+      "M2__s3"
+    ],
+    [
+      "M2__s3",
+      "M2__s4"
+    ],
+    [
+      "M3__s1",
+      "M3__s2"
+    ],
+    [
+      "M3__s2",
+      "M3__s3"
+    ],
+    [
+      "M4__s1",
+      "M4__s2"
+    ],
+    [
+      "M1__s5",
+      "M2__s1"
+    ],
+    [
+      "M2__s4",
+      "M3__s1"
+    ],
+    [
+      "M3__s3",
+      "M4__s1"
+    ]
+  ]
+}

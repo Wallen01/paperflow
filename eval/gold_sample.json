@@ -1,0 +1,21 @@
+{
+  "paper": "sample_two_stage_classifier.md",
+  "annotator": "作者（示範用標準答案）",
+  "note": "人工整理的方法章核心步驟。section 是出處章節，equations 是該步驟用到的公式編號。",
+  "nodes": [
+    {"id": "g1", "label": "文字清理：小寫、替換網址電話、修正錯字", "section": "3.1", "equations": []},
+    {"id": "g2", "label": "BPE 斷詞並截斷/補齊到 64 個 token", "section": "3.1", "equations": []},
+    {"id": "g3", "label": "每個 token 轉成詞向量", "section": "3.2", "equations": []},
+    {"id": "g4", "label": "用 TF-IDF 算每個 token 的關鍵字權重", "section": "3.2", "equations": ["1"]},
+    {"id": "g5", "label": "雙向 GRU 取得上下文狀態", "section": "3.2", "equations": []},
+    {"id": "g6", "label": "以關鍵字權重加總成句向量", "section": "3.2", "equations": ["2"]},
+    {"id": "g7", "label": "線性層 + softmax 算類別機率", "section": "3.3", "equations": ["3"]},
+    {"id": "g8", "label": "交叉熵 + 關鍵字對齊的損失", "section": "3.3", "equations": ["4"]},
+    {"id": "g9", "label": "第一階段：無標註資料上只用對齊項預訓練編碼器", "section": "3.4", "equations": ["4"]},
+    {"id": "g10", "label": "第二階段：接上分類器，用完整損失微調", "section": "3.4", "equations": ["4"]}
+  ],
+  "edges": [
+    ["g1", "g2"], ["g2", "g3"], ["g3", "g5"], ["g4", "g6"], ["g5", "g6"],
+    ["g6", "g7"], ["g7", "g8"], ["g8", "g9"], ["g9", "g10"]
+  ]
+}

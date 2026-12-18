@@ -1,0 +1,739 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "A",
+        "label": "開始 (§3",
+        "section": "3",
+        "equations": []
+      },
+      {
+        "id": "B",
+        "label": "初始化 BERT 架構：層數 L、隱藏大小 H、注意力頭數 A (§3",
+        "section": "3",
+        "equations": []
+      },
+      {
+        "id": "C",
+        "label": "選擇流程",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "D",
+        "label": "載入未標記語料：BooksCorpus、Wikipedia (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "E",
+        "label": "構建輸入表示：Token、Segment、Position Embedding 加總 (§3",
+        "section": "3",
+        "equations": []
+      },
+      {
+        "id": "F",
+        "label": "隨機選取 15% Token 作為 Masked LM 目標 (§task-1-masked-lm",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "G",
+        "label": "對選取的 Token 應用替換策略：80% [MASK]、10% 隨機 Token、10% 保持不變 (§task-1-masked-lm",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "H",
+        "label": "將序列送入多層雙向 Transformer 編碼 (§model-architecture",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "I",
+        "label": "取得 Masked 位置的隱藏向量 T_i，經 Softmax 預測原始 Token，計算交叉熵損失 (§task-1-masked-lm",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "J",
+        "label": "準備句子對 (A,B)：50% 真實相鄰 (IsNext)、50% 隨機搭配 (NotNext) (§task-2-next-sentence-prediction-nsp",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "K",
+        "label": "使用 [CLS] 向量 C 進行二元分類，預測 IsNext / NotNext，計算損失 (§task-2-next-sentence-prediction-nsp",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "L",
+        "label": "合併 MLM 與 NSP 損失 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "M",
+        "label": "反向傳播並更新參數 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "N",
+        "label": "是否完成所有 epoch？",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "O",
+        "label": "結束預訓練 (§3.1",
+        "section": "3.1",
+        "equations": []
+      },
+      {
+        "id": "P",
+        "label": "載入預訓練參數 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "Q",
+        "label": "對每個下游任務：",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "R",
+        "label": "準備標記資料：單句或句子對 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "S",
+        "label": "構建輸入表示：Token、Segment、Position Embedding 加總 (§3",
+        "section": "3",
+        "equations": []
+      },
+      {
+        "id": "T",
+        "label": "送入相同的雙向 Transformer 編碼 (§model-architecture",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "U",
+        "label": "任務類型",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "V",
+        "label": "取 [CLS] 向量 C，接 task‑specific 分類層，計算損失 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "W",
+        "label": "取 Token 向量 T_i，接 task‑specific 輸出層，計算損失 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "X",
+        "label": "反向傳播並微調全部參數 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "Y",
+        "label": "是否完成所有 epoch？",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "Z",
+        "label": "結束微調 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "AA",
+        "label": "開始微調流程 (§3.2",
+        "section": "3.2",
+        "equations": []
+      },
+      {
+        "id": "AB",
+        "label": "完成全部流程 (§3",
+        "section": "3",
+        "equations": []
+      }
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "E",
+        "F"
+      ],
+      [
+        "F",
+        "G"
+      ],
+      [
+        "G",
+        "H"
+      ],
+      [
+        "H",
+        "I"
+      ],
+      [
+        "H",
+        "J"
+      ],
+      [
+        "J",
+        "K"
+      ],
+      [
+        "I",
+        "L"
+      ],
+      [
+        "K",
+        "L"
+      ],
+      [
+        "L",
+        "M"
+      ],
+      [
+        "M",
+        "N"
+      ],
+      [
+        "N",
+        "H"
+      ],
+      [
+        "N",
+        "O"
+      ],
+      [
+        "C",
+        "P"
+      ],
+      [
+        "P",
+        "Q"
+      ],
+      [
+        "Q",
+        "R"
+      ],
+      [
+        "R",
+        "S"
+      ],
+      [
+        "S",
+        "T"
+      ],
+      [
+        "T",
+        "U"
+      ],
+      [
+        "U",
+        "V"
+      ],
+      [
+        "U",
+        "W"
+      ],
+      [
+        "V",
+        "X"
+      ],
+      [
+        "W",
+        "X"
+      ],
+      [
+        "X",
+        "Y"
+      ],
+      [
+        "Y",
+        "T"
+      ],
+      [
+        "Y",
+        "Z"
+      ],
+      [
+        "O",
+        "AA"
+      ],
+      [
+        "AA",
+        "P"
+      ],
+      [
+        "Z",
+        "AB"
+      ]
+    ]
+  },
+  "mermaid": "flowchart TD\n    A[開始 (§3)] --> B[初始化 BERT 架構：層數 L、隱藏大小 H、注意力頭數 A (§3)]\n    B --> C{選擇流程}\n    C -->|預訓練| D[載入未標記語料：BooksCorpus、Wikipedia (§3.1)]\n    D --> E[構建輸入表示：Token、Segment、Position Embedding 加總 (§3)]\n    E --> F[隨機選取 15% Token 作為 Masked LM 目標 (§task-1-masked-lm)]\n    F --> G[對選取的 Token 應用替換策略：80% [MASK]、10% 隨機 Token、10% 保持不變 (§task-1-masked-lm)]\n    G --> H[將序列送入多層雙向 Transformer 編碼 (§model-architecture)]\n    H --> I[取得 Masked 位置的隱藏向量 T_i，經 Softmax 預測原始 Token，計算交叉熵損失 (§task-1-masked-lm)]\n    H --> J[準備句子對 (A,B)：50% 真實相鄰 (IsNext)、50% 隨機搭配 (NotNext) (§task-2-next-sentence-prediction-nsp)]\n    J --> K[使用 [CLS] 向量 C 進行二元分類，預測 IsNext / NotNext，計算損失 (§task-2-next-sentence-prediction-nsp)]\n    I --> L[合併 MLM 與 NSP 損失 (§3.1)]\n    K --> L\n    L --> M[反向傳播並更新參數 (§3.1)]\n    M --> N{是否完成所有 epoch？}\n    N -- 否 --> H\n    N -- 是 --> O[結束預訓練 (§3.1)]\n\n    C -->|微調| P[載入預訓練參數 (§3.2)]\n    P --> Q[對每個下游任務：]\n    Q --> R[準備標記資料：單句或句子對 (§3.2)]\n    R --> S[構建輸入表示：Token、Segment、Position Embedding 加總 (§3)]\n    S --> T[送入相同的雙向 Transformer 編碼 (§model-architecture)]\n    T --> U{任務類型}\n    U -->|分類任務| V[取 [CLS] 向量 C，接 task‑specific 分類層，計算損失 (§3.2)]\n    U -->|標記/序列任務| W[取 Token 向量 T_i，接 task‑specific 輸出層，計算損失 (§3.2)]\n    V --> X[反向傳播並微調全部參數 (§3.2)]\n    W --> X\n    X --> Y{是否完成所有 epoch？}\n    Y -- 否 --> T\n    Y -- 是 --> Z[結束微調 (§3.2)]\n\n    O --> AA[開始微調流程 (§3.2)]\n    AA --> P\n\n    Z --> AB[完成全部流程 (§3)]",
+  "charts": 1,
+  "syntax_error_charts": 1,
+  "syntax_errors": [
+    "第 2 行：節點 A 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 4 行：節點 D 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 5 行：節點 E 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 6 行：節點 F 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 7 行：節點 G 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 8 行：節點 H 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 9 行：節點 I 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 10 行：節點 J 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 11 行：節點 K 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 12 行：節點 L 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 14 行：節點 M 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 17 行：節點 O 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 18 行：節點 P 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 20 行：節點 R 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 21 行：節點 S 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 22 行：節點 T 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 24 行：節點 V 的標籤含有特殊符號 [，沒有加引號會破圖",
+    "第 25 行：節點 W 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 26 行：節點 X 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 30 行：節點 Z 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 31 行：節點 AA 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 33 行：節點 AB 的標籤含有特殊符號 ()，沒有加引號會破圖"
+  ],
+  "avg_nodes_per_chart": 28,
+  "seconds": 17.49,
+  "usage": {
+    "calls": 1,
+    "input_tokens": 2174,
+    "output_tokens": 1769,
+    "seconds": 17.49
+  },
+  "syntax_error_rate": 1.0,
+  "total_tokens": 3943,
+  "match": {
+    "D": "g1",
+    "J": "g2",
+    "G": "g4",
+    "E": "g5",
+    "H": "g6",
+    "I": "g7",
+    "K": "g8",
+    "P": "g9",
+    "X": "g10"
+  },
+  "metrics": {
+    "node_recall": 0.9,
+    "node_precision": 0.3214,
+    "edge_precision": 0.3636,
+    "edge_recall": 0.4,
+    "citation_accuracy": 0.3333,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 28,
+      "matched": 9,
+      "gold_edges": 10,
+      "pred_edges_between_matched": 11
+    },
+    "missing_gold": [
+      "g3"
+    ],
+    "per_node": [
+      {
+        "pred": "A",
+        "pred_label": "開始 (§3",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "B",
+        "pred_label": "初始化 BERT 架構：層數 L、隱藏大小 H、注意力頭數 A (§3",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "C",
+        "pred_label": "選擇流程",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "D",
+        "pred_label": "載入未標記語料：BooksCorpus、Wikipedia (§3.1",
+        "gold": "g1",
+        "gold_label": "從 BooksCorpus 和英文維基百科準備文件級預訓練語料",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "E",
+        "pred_label": "構建輸入表示：Token、Segment、Position Embedding 加總 (§3",
+        "gold": "g5",
+        "gold_label": "token、segment、position 三種嵌入相加成輸入表示",
+        "pred_cite": [
+          "3",
+          []
+        ],
+        "gold_cite": [
+          "input-output-representations",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "F",
+        "pred_label": "隨機選取 15% Token 作為 Masked LM 目標 (§task-1-masked-lm",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "G",
+        "pred_label": "對選取的 Token 應用替換策略：80% [MASK]、10% 隨機 Token、10% 保持不變 (§task-1-masked-lm",
+        "gold": "g4",
+        "gold_label": "隨機選 15% 的 token：80% 換成 [MASK]、10% 換隨機詞、10% 不變",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "H",
+        "pred_label": "將序列送入多層雙向 Transformer 編碼 (§model-architecture",
+        "gold": "g6",
+        "gold_label": "多層雙向 Transformer 編碼器算出每個 token 的隱藏向量",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "model-architecture",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "I",
+        "pred_label": "取得 Masked 位置的隱藏向量 T_i，經 Softmax 預測原始 Token，計算交叉熵損失 (§task-1-masked-lm",
+        "gold": "g7",
+        "gold_label": "用被遮住位置的向量 T_i 預測原本的 token（交叉熵）",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "task-1-masked-lm",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "J",
+        "pred_label": "準備句子對 (A,B)：50% 真實相鄰 (IsNext)、50% 隨機搭配 (NotNext) (§task-2-next-sentence-prediction-nsp",
+        "gold": "g2",
+        "gold_label": "建立句子對：50% 是真正的下一句、50% 是隨機句子",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "task-2-next-sentence-prediction-nsp",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "K",
+        "pred_label": "使用 [CLS] 向量 C 進行二元分類，預測 IsNext / NotNext，計算損失 (§task-2-next-sentence-prediction-nsp",
+        "gold": "g8",
+        "gold_label": "用 [CLS] 的向量 C 判斷 B 是不是 A 的下一句",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "task-2-next-sentence-prediction-nsp",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "L",
+        "pred_label": "合併 MLM 與 NSP 損失 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "M",
+        "pred_label": "反向傳播並更新參數 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "N",
+        "pred_label": "是否完成所有 epoch？",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "O",
+        "pred_label": "結束預訓練 (§3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "P",
+        "pred_label": "載入預訓練參數 (§3.2",
+        "gold": "g9",
+        "gold_label": "用預訓練參數初始化，依任務接上輸入格式和輸出層",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "Q",
+        "pred_label": "對每個下游任務：",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "R",
+        "pred_label": "準備標記資料：單句或句子對 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S",
+        "pred_label": "構建輸入表示：Token、Segment、Position Embedding 加總 (§3",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "T",
+        "pred_label": "送入相同的雙向 Transformer 編碼 (§model-architecture",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "U",
+        "pred_label": "任務類型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "V",
+        "pred_label": "取 [CLS] 向量 C，接 task‑specific 分類層，計算損失 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "W",
+        "pred_label": "取 Token 向量 T_i，接 task‑specific 輸出層，計算損失 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "X",
+        "pred_label": "反向傳播並微調全部參數 (§3.2",
+        "gold": "g10",
+        "gold_label": "用下游任務的標註資料端到端微調所有參數",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "Y",
+        "pred_label": "是否完成所有 epoch？",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "Z",
+        "pred_label": "結束微調 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AA",
+        "pred_label": "開始微調流程 (§3.2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AB",
+        "pred_label": "完成全部流程 (§3",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      }
+    ]
+  },
+  "node_recall": 0.9,
+  "node_precision": 0.3214,
+  "edge_precision": 0.3636,
+  "edge_recall": 0.4,
+  "citation_accuracy": 0.3333
+}

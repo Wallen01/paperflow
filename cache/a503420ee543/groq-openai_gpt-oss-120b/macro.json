@@ -1,0 +1,133 @@
+{
+  "flow": {
+    "nodes": [
+      {
+        "id": "M0",
+        "label": "短訊分類困難",
+        "detail": "訊息短且錯字多，導致分類不穩定",
+        "input": "原始客戶訊息",
+        "output": "需要更好的表示學習",
+        "section": "1",
+        "equations": [],
+        "evidence": "short messages are hard",
+        "stage": "motivation",
+        "unverified": false,
+        "expandable": false
+      },
+      {
+        "id": "M1",
+        "label": "資料前處理",
+        "detail": "清理文字、取代網址、校正錯字並分詞",
+        "input": "原始客戶訊息",
+        "output": "清潔的子詞序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "lowercase every message",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M2",
+        "label": "關鍵字加權編碼",
+        "detail": "將每個子詞嵌入並以 TF‑IDF 關鍵字權重加權，得到句向量",
+        "input": "清潔的子詞序列",
+        "output": "關鍵字加權句向量 s",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "compute a keyword weight",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M3",
+        "label": "分類器與損失",
+        "detail": "句向量經線性層與 softmax，產生類別機率",
+        "input": "關鍵字加權句向量 s",
+        "output": "類別機率分佈",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "single linear layer followed by a softmax",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M4",
+        "label": "兩階段訓練",
+        "detail": "先用關鍵字對齊目標預訓練編碼器，再微調分類器",
+        "input": "句向量編碼器、分類器",
+        "output": "訓練好的模型",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "keyword alignment term of Eq. (4)",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "R0",
+        "label": "實驗結果",
+        "detail": "在 50k 訊息上 macro‑F1 提升 4.1%，參數減少 30%",
+        "input": "訓練好的模型",
+        "output": "預測類別與效能提升",
+        "section": "5",
+        "equations": [],
+        "evidence": "improves macro-F1 by 4.1 points",
+        "stage": "result",
+        "unverified": false,
+        "expandable": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "M0",
+        "to": "M1",
+        "label": ""
+      },
+      {
+        "from": "M1",
+        "to": "M2",
+        "label": ""
+      },
+      {
+        "from": "M2",
+        "to": "M3",
+        "label": ""
+      },
+      {
+        "from": "M3",
+        "to": "M4",
+        "label": ""
+      },
+      {
+        "from": "M4",
+        "to": "R0",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 M0 的原文片段在章節 1 找不到完全相同的句子（只提醒，不退回）",
+        "節點 R0 的原文片段在章節 5 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1566,
+    "output_tokens": 1976,
+    "seconds": 3.55
+  },
+  "seconds": 3.55
+}

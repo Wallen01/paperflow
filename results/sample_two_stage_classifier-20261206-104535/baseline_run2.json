@@ -1,0 +1,182 @@
+{
+  "nodes": [
+    {
+      "id": "A_start",
+      "label": "開始 (原始客戶訊息)（§3）",
+      "section": "3",
+      "equations": []
+    },
+    {
+      "id": "B_lowercase",
+      "label": "小寫化訊息（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "C_replace",
+      "label": "替換 URL 與電話號碼為特殊標記（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "D_typo",
+      "label": "使用 2,000 常見錯字字典校正（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "E_bpe",
+      "label": "以 16k BPE 字彙表分詞（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "F_truncate",
+      "label": "截斷 >64 tokens，不足則 padding（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "G_tokens",
+      "label": "得到固定長度 token 序列（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "H_embed",
+      "label": "查詢 token embedding $e_i$（§3.2）",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "I_tfidf",
+      "label": "計算 TF‑IDF 權重 $w_i$（§3.2, 式 1）",
+      "section": "3.2",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "J_gru",
+      "label": "雙向兩層 GRU 產生上下文狀態 $h_i$（§3.2）",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "K_sum",
+      "label": "關鍵字加權求和得到句向量 $s$（§3.2, 式 2）",
+      "section": "3.2",
+      "equations": [
+        "2"
+      ]
+    },
+    {
+      "id": "L_linear",
+      "label": "線性層 $W s + b$（§3.3, 式 3）",
+      "section": "3.3",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "M_softmax",
+      "label": "Softmax 產生類別機率 $p$（§3.3, 式 3）",
+      "section": "3.3",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "N_loss",
+      "label": "計算損失 $\\mathcal{L}$（§3.3, 式 4）",
+      "section": "3.3",
+      "equations": [
+        "4"
+      ]
+    },
+    {
+      "id": "O_stage1",
+      "label": "階段一：使用未標記資料，僅關鍵字對齊損失（$k_y$ 為訊息 top‑3 關鍵字平均）預訓練編碼器（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "P_stage2",
+      "label": "階段二：連接分類器，使用完整損失於有標記資料微調（Adam, lr=2e-4, 10 epoch，選最佳驗證 macro‑F1）（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "Q_output",
+      "label": "輸出預測類別標籤（§3.4）",
+      "section": "3.4",
+      "equations": []
+    }
+  ],
+  "edges": [
+    [
+      "A_start",
+      "B_lowercase"
+    ],
+    [
+      "B_lowercase",
+      "C_replace"
+    ],
+    [
+      "C_replace",
+      "D_typo"
+    ],
+    [
+      "D_typo",
+      "E_bpe"
+    ],
+    [
+      "E_bpe",
+      "F_truncate"
+    ],
+    [
+      "F_truncate",
+      "G_tokens"
+    ],
+    [
+      "G_tokens",
+      "H_embed"
+    ],
+    [
+      "H_embed",
+      "I_tfidf"
+    ],
+    [
+      "I_tfidf",
+      "J_gru"
+    ],
+    [
+      "J_gru",
+      "K_sum"
+    ],
+    [
+      "K_sum",
+      "L_linear"
+    ],
+    [
+      "L_linear",
+      "M_softmax"
+    ],
+    [
+      "M_softmax",
+      "N_loss"
+    ],
+    [
+      "N_loss",
+      "O_stage1"
+    ],
+    [
+      "O_stage1",
+      "P_stage2"
+    ],
+    [
+      "P_stage2",
+      "Q_output"
+    ]
+  ]
+}

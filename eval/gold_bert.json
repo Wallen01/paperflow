@@ -1,0 +1,21 @@
+{
+  "paper": "bert.md",
+  "annotator": "作者",
+  "note": "人工整理 BERT 第 3 節的核心步驟。section 用最貼近的那個標題（沒有編號的小標題用系統索引裡的代號）。",
+  "nodes": [
+    {"id": "g1", "label": "從 BooksCorpus 和英文維基百科準備文件級預訓練語料", "section": "3.1", "equations": []},
+    {"id": "g2", "label": "建立句子對：50% 是真正的下一句、50% 是隨機句子", "section": "task-2-next-sentence-prediction-nsp", "equations": []},
+    {"id": "g3", "label": "WordPiece 斷詞，開頭加 [CLS]、兩句之間加 [SEP]", "section": "input-output-representations", "equations": []},
+    {"id": "g4", "label": "隨機選 15% 的 token：80% 換成 [MASK]、10% 換隨機詞、10% 不變", "section": "task-1-masked-lm", "equations": []},
+    {"id": "g5", "label": "token、segment、position 三種嵌入相加成輸入表示", "section": "input-output-representations", "equations": []},
+    {"id": "g6", "label": "多層雙向 Transformer 編碼器算出每個 token 的隱藏向量", "section": "model-architecture", "equations": []},
+    {"id": "g7", "label": "用被遮住位置的向量 T_i 預測原本的 token（交叉熵）", "section": "task-1-masked-lm", "equations": []},
+    {"id": "g8", "label": "用 [CLS] 的向量 C 判斷 B 是不是 A 的下一句", "section": "task-2-next-sentence-prediction-nsp", "equations": []},
+    {"id": "g9", "label": "用預訓練參數初始化，依任務接上輸入格式和輸出層", "section": "3.2", "equations": []},
+    {"id": "g10", "label": "用下游任務的標註資料端到端微調所有參數", "section": "3.2", "equations": []}
+  ],
+  "edges": [
+    ["g1", "g2"], ["g2", "g3"], ["g3", "g4"], ["g4", "g5"], ["g5", "g6"],
+    ["g6", "g7"], ["g6", "g8"], ["g7", "g9"], ["g8", "g9"], ["g9", "g10"]
+  ]
+}

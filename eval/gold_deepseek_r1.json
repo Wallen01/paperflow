@@ -1,0 +1,23 @@
+{
+  "paper": "deepseek_r1.md",
+  "annotator": "作者",
+  "note": "人工整理 DeepSeek-R1 第 2 節的核心步驟。section 用最貼近的那個標題（沒有編號的小標題用系統索引裡的代號）。",
+  "nodes": [
+    {"id": "d1", "label": "設計訓練模板：先輸出推理過程，再給最後答案", "section": "2.2.3", "equations": []},
+    {"id": "d2", "label": "GRPO：每個問題從舊策略抽出一組回答", "section": "group-relative-policy-optimization", "equations": ["1"]},
+    {"id": "d3", "label": "規則式獎勵：答案正確性 + 格式（推理放在 think 標籤內）", "section": "2.2.2", "equations": []},
+    {"id": "d4", "label": "用組內獎勵的平均和標準差算出優勢 A_i", "section": "group-relative-policy-optimization", "equations": ["3"]},
+    {"id": "d5", "label": "最大化 GRPO 目標（clip + KL 懲罰）更新策略，得到 R1-Zero", "section": "group-relative-policy-optimization", "equations": ["1", "2"]},
+    {"id": "d6", "label": "冷啟動：收集數千筆可讀的長 CoT 資料，微調 DeepSeek-V3-Base", "section": "2.3.1", "equations": []},
+    {"id": "d7", "label": "推理導向 RL：沿用 R1-Zero 的 RL，加上語言一致性獎勵", "section": "2.3.2", "equations": []},
+    {"id": "d8", "label": "RL 收斂後拒絕抽樣，留下正確且可讀的約 60 萬筆推理資料", "section": "reasoning-data", "equations": []},
+    {"id": "d9", "label": "沿用 DeepSeek-V3 的 SFT 資料，取得約 20 萬筆非推理資料", "section": "non-reasoning-data", "equations": []},
+    {"id": "d10", "label": "用約 80 萬筆資料微調 DeepSeek-V3-Base 兩個 epoch", "section": "2.3.3", "equations": []},
+    {"id": "d11", "label": "全場景 RL：規則獎勵 + 偏好獎勵模型，提升有用性與無害性", "section": "2.3.4", "equations": []},
+    {"id": "d12", "label": "蒸餾：用這 80 萬筆資料對 Qwen、Llama 小模型做 SFT（不做 RL）", "section": "2.4", "equations": []}
+  ],
+  "edges": [
+    ["d1", "d2"], ["d2", "d3"], ["d3", "d4"], ["d4", "d5"], ["d5", "d6"],
+    ["d6", "d7"], ["d7", "d8"], ["d8", "d10"], ["d9", "d10"], ["d10", "d11"], ["d10", "d12"]
+  ]
+}

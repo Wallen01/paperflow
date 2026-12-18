@@ -1,0 +1,302 @@
+{
+  "nodes": [
+    {
+      "id": "A",
+      "label": "開始 (§3",
+      "section": "3",
+      "equations": []
+    },
+    {
+      "id": "B",
+      "label": "初始化 BERT 架構：層數 L、隱藏大小 H、注意力頭數 A (§3",
+      "section": "3",
+      "equations": []
+    },
+    {
+      "id": "C",
+      "label": "選擇流程",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "D",
+      "label": "載入未標記語料：BooksCorpus、Wikipedia (§3.1",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "E",
+      "label": "構建輸入表示：Token、Segment、Position Embedding 加總 (§3",
+      "section": "3",
+      "equations": []
+    },
+    {
+      "id": "F",
+      "label": "隨機選取 15% Token 作為 Masked LM 目標 (§task-1-masked-lm",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "G",
+      "label": "對選取的 Token 應用替換策略：80% [MASK]、10% 隨機 Token、10% 保持不變 (§task-1-masked-lm",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "H",
+      "label": "將序列送入多層雙向 Transformer 編碼 (§model-architecture",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "I",
+      "label": "取得 Masked 位置的隱藏向量 T_i，經 Softmax 預測原始 Token，計算交叉熵損失 (§task-1-masked-lm",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "J",
+      "label": "準備句子對 (A,B)：50% 真實相鄰 (IsNext)、50% 隨機搭配 (NotNext) (§task-2-next-sentence-prediction-nsp",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "K",
+      "label": "使用 [CLS] 向量 C 進行二元分類，預測 IsNext / NotNext，計算損失 (§task-2-next-sentence-prediction-nsp",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "L",
+      "label": "合併 MLM 與 NSP 損失 (§3.1",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "M",
+      "label": "反向傳播並更新參數 (§3.1",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "N",
+      "label": "是否完成所有 epoch？",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "O",
+      "label": "結束預訓練 (§3.1",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "P",
+      "label": "載入預訓練參數 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "Q",
+      "label": "對每個下游任務：",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "R",
+      "label": "準備標記資料：單句或句子對 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "S",
+      "label": "構建輸入表示：Token、Segment、Position Embedding 加總 (§3",
+      "section": "3",
+      "equations": []
+    },
+    {
+      "id": "T",
+      "label": "送入相同的雙向 Transformer 編碼 (§model-architecture",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "U",
+      "label": "任務類型",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "V",
+      "label": "取 [CLS] 向量 C，接 task‑specific 分類層，計算損失 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "W",
+      "label": "取 Token 向量 T_i，接 task‑specific 輸出層，計算損失 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "X",
+      "label": "反向傳播並微調全部參數 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "Y",
+      "label": "是否完成所有 epoch？",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "Z",
+      "label": "結束微調 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "AA",
+      "label": "開始微調流程 (§3.2",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "AB",
+      "label": "完成全部流程 (§3",
+      "section": "3",
+      "equations": []
+    }
+  ],
+  "edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "F"
+    ],
+    [
+      "F",
+      "G"
+    ],
+    [
+      "G",
+      "H"
+    ],
+    [
+      "H",
+      "I"
+    ],
+    [
+      "H",
+      "J"
+    ],
+    [
+      "J",
+      "K"
+    ],
+    [
+      "I",
+      "L"
+    ],
+    [
+      "K",
+      "L"
+    ],
+    [
+      "L",
+      "M"
+    ],
+    [
+      "M",
+      "N"
+    ],
+    [
+      "N",
+      "H"
+    ],
+    [
+      "N",
+      "O"
+    ],
+    [
+      "C",
+      "P"
+    ],
+    [
+      "P",
+      "Q"
+    ],
+    [
+      "Q",
+      "R"
+    ],
+    [
+      "R",
+      "S"
+    ],
+    [
+      "S",
+      "T"
+    ],
+    [
+      "T",
+      "U"
+    ],
+    [
+      "U",
+      "V"
+    ],
+    [
+      "U",
+      "W"
+    ],
+    [
+      "V",
+      "X"
+    ],
+    [
+      "W",
+      "X"
+    ],
+    [
+      "X",
+      "Y"
+    ],
+    [
+      "Y",
+      "T"
+    ],
+    [
+      "Y",
+      "Z"
+    ],
+    [
+      "O",
+      "AA"
+    ],
+    [
+      "AA",
+      "P"
+    ],
+    [
+      "Z",
+      "AB"
+    ]
+  ]
+}

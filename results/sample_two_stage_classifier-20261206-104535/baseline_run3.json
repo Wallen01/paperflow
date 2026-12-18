@@ -1,0 +1,264 @@
+{
+  "nodes": [
+    {
+      "id": "A",
+      "label": "開始：原始客戶訊息",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "B",
+      "label": "小寫化所有字元（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "C",
+      "label": "以特殊標記取代 URL 與電話號碼（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "D",
+      "label": "以 2,000 常見錯字字典校正錯字（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "E",
+      "label": "使用 16k BPE 詞彙表切割成子字元 token（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "F",
+      "label": "長度 >64 token 剪裁，<64 token 填充至 64（§3.1）",
+      "section": "3.1",
+      "equations": []
+    },
+    {
+      "id": "G",
+      "label": "將每個 token $t_i$ 映射為嵌入向量 $e_i$（§3.2）",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "H",
+      "label": "計算每個 token 的 TF‑IDF 權重 $w_i$（§3.2, 式 1）",
+      "section": "3.2",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "I",
+      "label": "雙向 GRU（兩層）產生上下文狀態 $h_i$（§3.2）",
+      "section": "3.2",
+      "equations": []
+    },
+    {
+      "id": "J",
+      "label": "以權重加權求和得到句子向量 $s = \\sum_i w_i h_i$（§3.2, 式 2）",
+      "section": "3.2",
+      "equations": [
+        "2"
+      ]
+    },
+    {
+      "id": "K",
+      "label": "線性層 $W s + b$（§3.3, 式 3）",
+      "section": "3.3",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "L",
+      "label": "Softmax 取得類別機率 $p$（§3.3, 式 3）",
+      "section": "3.3",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "M",
+      "label": "輸出：預測類別標籤",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "T0",
+      "label": "開始訓練",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "T1",
+      "label": "階段一：預訓練編碼器（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "T1a",
+      "label": "使用未標記訊息 1M（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "T1b",
+      "label": "計算訊息自身前 3 個關鍵字的平均嵌入 $k_{msg}$（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "T1c",
+      "label": "僅使用關鍵字對齊項 $\\lambda \\|s-k_{msg}\\|^2$（§3.3, 式 4）",
+      "section": "3.3",
+      "equations": [
+        "4"
+      ]
+    },
+    {
+      "id": "T1d",
+      "label": "更新編碼器參數（GRU、嵌入）",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "T2",
+      "label": "階段二：微調全模型（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "T2a",
+      "label": "使用有標記資料訓練",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "T2b",
+      "label": "計算完整損失 $-\\log p_y + \\lambda \\|s-k_y\\|^2$（§3.3, 式 4）",
+      "section": "3.3",
+      "equations": [
+        "4"
+      ]
+    },
+    {
+      "id": "T2c",
+      "label": "Adam optimizer，學習率 2e‑4，訓練 10 epochs（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "T2d",
+      "label": "依驗證集 macro‑F1 保存最佳 checkpoint（§3.4）",
+      "section": "3.4",
+      "equations": []
+    },
+    {
+      "id": "T3",
+      "label": "結束訓練",
+      "section": "",
+      "equations": []
+    }
+  ],
+  "edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "F"
+    ],
+    [
+      "F",
+      "G"
+    ],
+    [
+      "G",
+      "H"
+    ],
+    [
+      "H",
+      "I"
+    ],
+    [
+      "I",
+      "J"
+    ],
+    [
+      "J",
+      "K"
+    ],
+    [
+      "K",
+      "L"
+    ],
+    [
+      "L",
+      "M"
+    ],
+    [
+      "T0",
+      "T1"
+    ],
+    [
+      "T1",
+      "T1a"
+    ],
+    [
+      "T1a",
+      "T1b"
+    ],
+    [
+      "T1b",
+      "T1c"
+    ],
+    [
+      "T1c",
+      "T1d"
+    ],
+    [
+      "T1d",
+      "T2"
+    ],
+    [
+      "T2",
+      "T2a"
+    ],
+    [
+      "T2a",
+      "T2b"
+    ],
+    [
+      "T2b",
+      "T2c"
+    ],
+    [
+      "T2c",
+      "T2d"
+    ],
+    [
+      "T2d",
+      "T3"
+    ],
+    [
+      "T3",
+      "J"
+    ]
+  ]
+}

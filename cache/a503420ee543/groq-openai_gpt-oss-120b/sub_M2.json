@@ -1,0 +1,94 @@
+{
+  "parent": "M2",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "子詞嵌入",
+        "detail": "將每個子詞映射成嵌入向量 e_i",
+        "input": "清潔的子詞序列",
+        "output": "子詞嵌入向量 e_i",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "embedding vector",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "雙向 GRU 編碼",
+        "detail": "將嵌入向量送入兩層雙向 GRU，取得上下文狀態 h_i",
+        "input": "子詞嵌入向量 e_i",
+        "output": "上下文狀態 h_i",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "bidirectional GRU",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "TF‑IDF 權重計算",
+        "detail": "依據訓練集計算 TF‑IDF，並正規化得到 w_i",
+        "input": "上下文狀態 h_i",
+        "output": "關鍵字權重 w_i",
+        "section": "3.2",
+        "equations": [
+          "1"
+        ],
+        "evidence": "TF‑IDF score",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "加權句向量聚合",
+        "detail": "使用權重 w_i 對 h_i 加權求和得到句向量 s",
+        "input": "上下文狀態 h_i, 關鍵字權重 w_i",
+        "output": "關鍵字加權句向量 s",
+        "section": "3.2",
+        "equations": [
+          "2"
+        ],
+        "evidence": "weighted sum",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s3 的原文片段在章節 3.2 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.2"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1136,
+    "output_tokens": 1866,
+    "seconds": 4.25
+  },
+  "seconds": 4.26
+}

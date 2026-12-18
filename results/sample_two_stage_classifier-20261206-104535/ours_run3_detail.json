@@ -1,0 +1,501 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "M2__s1",
+        "label": "小寫化",
+        "detail": "把所有字母轉成小寫",
+        "input": "原始客戶訊息",
+        "output": "小寫訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "lowercase every",
+        "unverified": false
+      },
+      {
+        "id": "M2__s2",
+        "label": "替換特殊詞",
+        "detail": "用特殊 token 取代網址與電話號碼",
+        "input": "小寫訊息",
+        "output": "替換後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "replace URLs",
+        "unverified": false
+      },
+      {
+        "id": "M2__s3",
+        "label": "校正錯字",
+        "detail": "以 2,000 常見錯字字典修正錯字",
+        "input": "替換後訊息",
+        "output": "校正後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "correct common",
+        "unverified": false
+      },
+      {
+        "id": "M2__s4",
+        "label": "BPE 分詞",
+        "detail": "用 16k BPE 詞彙表切分成子詞",
+        "input": "校正後訊息",
+        "output": "子詞序列（未固定長度）",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "split into sub-",
+        "unverified": false
+      },
+      {
+        "id": "M2__s5",
+        "label": "長度標準化",
+        "detail": "超過 64 token 截斷，較短者補零",
+        "input": "子詞序列（未固定長度）",
+        "output": "清潔的子詞序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "truncated, and",
+        "unverified": false
+      },
+      {
+        "id": "M3__s1",
+        "label": "子詞嵌入",
+        "detail": "把每個子詞映射到向量 e_i",
+        "input": "清潔的子詞序列",
+        "output": "子詞嵌入向量 e_i",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "Each token $t_i$ is mapped to an embedding vector $e_i$.",
+        "unverified": false
+      },
+      {
+        "id": "M3__s2",
+        "label": "計算關鍵字權重",
+        "detail": "根據 TF‑IDF 計算每個子詞的權重 w_i",
+        "input": "子詞嵌入向量 e_i",
+        "output": "關鍵字權重 w_i",
+        "section": "3.2",
+        "equations": [
+          "1"
+        ],
+        "evidence": "w_i = tfidf(t_i)/∑_j tfidf(t_j) (1)",
+        "unverified": false
+      },
+      {
+        "id": "M3__s3",
+        "label": "Bidirectional GRU",
+        "detail": "將嵌入送入雙向 GRU，得到上下文狀態 h_i",
+        "input": "子詞嵌入向量 e_i",
+        "output": "上下文狀態 h_i",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "passed through a two-layer bidirectional GRU to obtain contextual states $h_i$.",
+        "unverified": false
+      },
+      {
+        "id": "M3__s4",
+        "label": "加權句向量",
+        "detail": "以 w_i 加權求和 h_i，得到句向量 s",
+        "input": "關鍵字權重 w_i, 上下文狀態 h_i",
+        "output": "關鍵字加權句向量",
+        "section": "3.2",
+        "equations": [
+          "2"
+        ],
+        "evidence": "s = ∑_i w_i h_i (2)",
+        "unverified": false
+      },
+      {
+        "id": "M4__s1",
+        "label": "線性層 (W s + b)",
+        "detail": "將關鍵字加權句向量乘以權重矩陣並加偏置，產生線性層輸出",
+        "input": "關鍵字加權句向量",
+        "output": "線性層輸出",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "The sentence vector $s$ ... is fed into a single linear layer",
+        "unverified": false
+      },
+      {
+        "id": "M4__s2",
+        "label": "Softmax 取得類別機率",
+        "detail": "對線性層輸出做 softmax，得到每個類別的機率 p",
+        "input": "線性層輸出",
+        "output": "類別機率",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "softmax to obtain class probabilities",
+        "unverified": false
+      },
+      {
+        "id": "M4__s3",
+        "label": "計算交叉熵與關鍵字對齊損失",
+        "detail": "使用 -log p_y 加上 λ‖s - k_y‖² 計算總損失",
+        "input": "類別機率",
+        "output": "類別機率與loss",
+        "section": "3.3",
+        "equations": [
+          "4"
+        ],
+        "evidence": "\\mathcal{L} = -\\log p_y + \\lambda \\lVert s - k_y \\rVert^2",
+        "unverified": false
+      },
+      {
+        "id": "M5__s1",
+        "label": "Stage 1: 編碼器預訓練",
+        "detail": "使用關鍵字對齊在無標籤資料上訓練編碼器",
+        "input": "關鍵字加權句向量 (編碼器)",
+        "output": "預訓練的編碼器",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "pre-train the encoder",
+        "unverified": false
+      },
+      {
+        "id": "M5__s2",
+        "label": "Stage 2: 微調分類模型",
+        "detail": "將分類器接上，使用全 loss 在有標籤資料上微調",
+        "input": "預訓練的編碼器",
+        "output": "微調後的分類模型",
+        "section": "3.4",
+        "equations": [
+          "4"
+        ],
+        "evidence": "attach the classifier",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      [
+        "M2__s1",
+        "M2__s2"
+      ],
+      [
+        "M2__s2",
+        "M2__s3"
+      ],
+      [
+        "M2__s3",
+        "M2__s4"
+      ],
+      [
+        "M2__s4",
+        "M2__s5"
+      ],
+      [
+        "M3__s1",
+        "M3__s2"
+      ],
+      [
+        "M3__s2",
+        "M3__s3"
+      ],
+      [
+        "M3__s3",
+        "M3__s4"
+      ],
+      [
+        "M4__s1",
+        "M4__s2"
+      ],
+      [
+        "M4__s2",
+        "M4__s3"
+      ],
+      [
+        "M5__s1",
+        "M5__s2"
+      ],
+      [
+        "M2__s5",
+        "M3__s1"
+      ],
+      [
+        "M3__s4",
+        "M4__s1"
+      ],
+      [
+        "M4__s3",
+        "M5__s1"
+      ]
+    ]
+  },
+  "charts": 5,
+  "syntax_error_charts": 0,
+  "unverified_charts": 0,
+  "avg_nodes_per_chart": 4,
+  "retries": 0,
+  "seconds": 99.89,
+  "wall_seconds": 102.9,
+  "usage": {
+    "calls": 5,
+    "input_tokens": 6158,
+    "output_tokens": 7263,
+    "seconds": 99.89000000000001
+  },
+  "syntax_error_rate": 0.0,
+  "total_tokens": 13421,
+  "match": {
+    "M2__s1": "g1",
+    "M2__s4": "g2",
+    "M3__s1": "g3",
+    "M3__s2": "g4",
+    "M3__s3": "g5",
+    "M3__s4": "g6",
+    "M4__s1": "g7",
+    "M4__s3": "g8",
+    "M5__s1": "g9",
+    "M5__s2": "g10"
+  },
+  "metrics": {
+    "node_recall": 1.0,
+    "node_precision": 0.7143,
+    "edge_precision": 0.7778,
+    "edge_recall": 0.7778,
+    "citation_accuracy": 1.0,
+    "counts": {
+      "gold_nodes": 10,
+      "pred_nodes": 14,
+      "matched": 10,
+      "gold_edges": 9,
+      "pred_edges_between_matched": 9
+    },
+    "missing_gold": [],
+    "per_node": [
+      {
+        "pred": "M2__s1",
+        "pred_label": "小寫化",
+        "gold": "g1",
+        "gold_label": "文字清理：小寫、替換網址電話、修正錯字",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M2__s2",
+        "pred_label": "替換特殊詞",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "M2__s3",
+        "pred_label": "校正錯字",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "M2__s4",
+        "pred_label": "BPE 分詞",
+        "gold": "g2",
+        "gold_label": "BPE 斷詞並截斷/補齊到 64 個 token",
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": [
+          "3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M2__s5",
+        "pred_label": "長度標準化",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "M3__s1",
+        "pred_label": "子詞嵌入",
+        "gold": "g3",
+        "gold_label": "每個 token 轉成詞向量",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M3__s2",
+        "pred_label": "計算關鍵字權重",
+        "gold": "g4",
+        "gold_label": "用 TF-IDF 算每個 token 的關鍵字權重",
+        "pred_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "1"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M3__s3",
+        "pred_label": "Bidirectional GRU",
+        "gold": "g5",
+        "gold_label": "雙向 GRU 取得上下文狀態",
+        "pred_cite": [
+          "3.2",
+          []
+        ],
+        "gold_cite": [
+          "3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M3__s4",
+        "pred_label": "加權句向量",
+        "gold": "g6",
+        "gold_label": "以關鍵字權重加總成句向量",
+        "pred_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "gold_cite": [
+          "3.2",
+          [
+            "2"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M4__s1",
+        "pred_label": "線性層 (W s + b)",
+        "gold": "g7",
+        "gold_label": "線性層 + softmax 算類別機率",
+        "pred_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M4__s2",
+        "pred_label": "Softmax 取得類別機率",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "3.3",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "M4__s3",
+        "pred_label": "計算交叉熵與關鍵字對齊損失",
+        "gold": "g8",
+        "gold_label": "交叉熵 + 關鍵字對齊的損失",
+        "pred_cite": [
+          "3.3",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.3",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M5__s1",
+        "pred_label": "Stage 1: 編碼器預訓練",
+        "gold": "g9",
+        "gold_label": "第一階段：無標註資料上只用對齊項預訓練編碼器",
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "M5__s2",
+        "pred_label": "Stage 2: 微調分類模型",
+        "gold": "g10",
+        "gold_label": "第二階段：接上分類器，用完整損失微調",
+        "pred_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "gold_cite": [
+          "3.4",
+          [
+            "4"
+          ]
+        ],
+        "citation_ok": true
+      }
+    ]
+  },
+  "node_recall": 1.0,
+  "node_precision": 0.7143,
+  "edge_precision": 0.7778,
+  "edge_recall": 0.7778,
+  "citation_accuracy": 1.0
+}

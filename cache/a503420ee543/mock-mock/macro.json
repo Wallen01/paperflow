@@ -1,0 +1,134 @@
+{
+  "flow": {
+    "nodes": [
+      {
+        "id": "A1",
+        "label": "研究動機：Abstract",
+        "detail": "Short customer messages are hard to classify because they contain few words and many typos.",
+        "input": "",
+        "output": "",
+        "section": "abstract",
+        "equations": [],
+        "evidence": "Short customer messages are hard to classify because",
+        "stage": "motivation",
+        "unverified": false,
+        "expandable": false
+      },
+      {
+        "id": "M1",
+        "label": "Data Preprocessing",
+        "detail": "We lowercase every message, replace URLs and phone numbers with special tokens, and correct common typos with a dictiona",
+        "input": "論文要處理的原始資料",
+        "output": "Data Preprocessing 的結果",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "We lowercase every message, replace URLs and phone",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M2",
+        "label": "Keyword-Weighted Sentence Encoding",
+        "detail": "Each token $t_i$ is mapped to an embedding vector $e_i$.",
+        "input": "Data Preprocessing 的結果",
+        "output": "Keyword-Weighted Sentence Encoding 的結果",
+        "section": "3.2",
+        "equations": [
+          "1",
+          "2"
+        ],
+        "evidence": "Each token $t_i$ is mapped to an embedding",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M3",
+        "label": "Classifier and Loss",
+        "detail": "The sentence vector $s$ from Section 3.2 is fed into a single linear layer followed by a softmax to obtain class probabi",
+        "input": "Keyword-Weighted Sentence Encoding 的結果",
+        "output": "Classifier and Loss 的結果",
+        "section": "3.3",
+        "equations": [
+          "3",
+          "4"
+        ],
+        "evidence": "The sentence vector $s$ from Section 3.2 is",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M4",
+        "label": "Two-Stage Training",
+        "detail": "In stage one, we pre-train the encoder from Section 3.2 on 1M unlabeled messages using only the keyword alignment term o",
+        "input": "Classifier and Loss 的結果",
+        "output": "Two-Stage Training 的結果",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "In stage one, we pre-train the encoder from",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "R1",
+        "label": "結論：Conclusion",
+        "detail": "Letting keywords guide representation learning, rather than acting as hard rules, gives a small and robust classifier fo",
+        "input": "",
+        "output": "",
+        "section": "5",
+        "equations": [],
+        "evidence": "Letting keywords guide representation learning, rather than acting",
+        "stage": "result",
+        "unverified": false,
+        "expandable": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "A1",
+        "to": "M1",
+        "label": ""
+      },
+      {
+        "from": "M1",
+        "to": "M2",
+        "label": ""
+      },
+      {
+        "from": "M2",
+        "to": "M3",
+        "label": ""
+      },
+      {
+        "from": "M3",
+        "to": "M4",
+        "label": ""
+      },
+      {
+        "from": "M4",
+        "to": "R1",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "seconds": 0.0
+  },
+  "seconds": 0.0
+}

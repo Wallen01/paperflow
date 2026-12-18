@@ -1,0 +1,105 @@
+{
+  "parent": "M1",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "小寫文字",
+        "detail": "把訊息全部轉成小寫",
+        "input": "原始客戶訊息",
+        "output": "小寫後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "lowercase every",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "取代網址與電話",
+        "detail": "將 URL 與電話號碼換成特殊 token",
+        "input": "小寫後訊息",
+        "output": "取代後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "replace URLs and",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "校正常見錯字",
+        "detail": "使用 2000 錯字字典修正錯字",
+        "input": "取代後訊息",
+        "output": "校正後訊息",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "correct common",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "子詞分詞",
+        "detail": "用 16k BPE 詞彙表分成子詞",
+        "input": "校正後訊息",
+        "output": "子詞序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "split into sub-",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "長度調整",
+        "detail": "超過 64 截斷，不足 64 填充",
+        "input": "子詞序列",
+        "output": "清潔的子詞序列",
+        "section": "3.1",
+        "equations[]": [],
+        "evidence": "Messages longer",
+        "equations": [],
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.1"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1048,
+    "output_tokens": 1040,
+    "seconds": 2.95
+  },
+  "seconds": 2.96
+}

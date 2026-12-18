@@ -1,0 +1,61 @@
+{
+  "parent": "M3",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "線性層計算 logits",
+        "detail": "將句向量 s 乘以權重矩陣並加偏置得到 logits",
+        "input": "關鍵字加權句向量 s",
+        "output": "logits",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "W s + b",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "softmax 產生類別機率",
+        "detail": "對 logits 做 softmax，得到每個類別的機率分佈",
+        "input": "logits",
+        "output": "類別機率分佈",
+        "section": "3.3",
+        "equations": [
+          "3"
+        ],
+        "evidence": "softmax",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.3",
+    "3.2"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1287,
+    "output_tokens": 722,
+    "seconds": 16.26
+  },
+  "seconds": 16.26
+}

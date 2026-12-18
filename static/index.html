@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論文流程對照</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>論文流程對照</h1>
+    <select id="paperSelect" aria-label="選擇論文"></select>
+    <button id="loadBtn">讀取</button>
+    <button id="pasteBtn" class="ghost">貼上自己的論文</button>
+    <span id="modeBadge" class="badge"></span>
+    <span id="status" class="status"></span>
+  </header>
+
+  <main>
+    <section id="left" class="pane">
+      <div class="pane-title">
+        流程圖
+        <span class="legend">
+          <i class="sw motivation"></i>動機
+          <i class="sw method"></i>方法
+          <i class="sw result"></i>結論
+          <i class="sw unverified"></i>出處待確認
+        </span>
+      </div>
+      <div id="graph" class="graph"><p class="hint">先在上方選一篇論文，按「讀取」。</p></div>
+    </section>
+
+    <section id="right" class="pane">
+      <div id="card" class="card hidden"></div>
+      <div class="pane-title">原文</div>
+      <div id="paper" class="paper"></div>
+    </section>
+  </main>
+
+  <dialog id="pasteDialog">
+    <form method="dialog">
+      <h2>貼上論文（Markdown 格式）</h2>
+      <p class="small">章節請用 <code>## 3.2 標題</code>；公式請用 <code>$$ ... \tag{3} $$</code> 標上編號。</p>
+      <textarea id="pasteText" rows="18" placeholder="# 論文標題&#10;&#10;## Abstract&#10;..."></textarea>
+      <menu>
+        <button value="cancel" class="ghost">取消</button>
+        <button id="pasteGo" value="ok">開始分析</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
