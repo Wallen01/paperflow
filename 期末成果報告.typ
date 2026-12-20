@@ -1,9 +1,10 @@
-#set page(paper: "a4", margin: 2.2cm, numbering: "1")
-#set text(font: ("Libertinus Serif", "Songti TC"), size: 11pt, lang: "zh", region: "TW")
-#set par(justify: true, leading: 0.9em)
-#show heading: set text(font: "PingFang TC")
+#set page(paper: "a4", margin: (x: 2.2cm, y: 2cm), numbering: "1")
+#set text(font: ("Times New Roman", "BiauKaiTC"), size: 11pt, lang: "zh", region: "TW")
+#set par(justify: true, leading: 0.75em)
+#show heading: it => { show regex("[\p{Han}]+"): set text(stroke: 0.03em); it }
+#show strong: it => { show regex("[\p{Han}]+"): set text(stroke: 0.03em); it }
 #show heading: set block(above: 1.6em, below: 1em)
-#show raw: set text(font: ("Menlo", "PingFang TC"))
+#show raw: set text(font: ("Menlo", "BiauKaiTC"))
 #show link: set text(fill: rgb("#1a5fb4"))
 #show table: set par(justify: false)
 #show table: it => block(breakable: false, it)
@@ -11,11 +12,11 @@
 #set table(stroke: 0.5pt + luma(170), inset: 6pt, fill: (_, y) => if y == 0 { luma(238) })
 #let todo(body) = text(fill: rgb("#c01c28"), body)
 
-#align(center, text(font: "PingFang TC", size: 18pt, weight: "semibold")[期末成果報告 \ 學術論文互動式流程解構 \ 與原文對照系統])
+#align(center, text(size: 18pt, weight: "bold", stroke: 0.03em)[期末成果報告 \ 學術論文互動式流程解構 \ 與原文對照系統])
 #v(0.6em)
 
 
-#strong[Demo 影片（YouTube）：#todo[【待補：影片連結】];]; \
+#strong[Demo 影片（YouTube）：#link("https://youtu.be/jUbH7Ufqtn4");]; \
 #strong[系統網址：#link("https://paperflow-cgt5.onrender.com");];（免費主機閒置會休眠，第一次打開請等約 1 分鐘）
 
 
@@ -100,7 +101,7 @@
 
 論文都從 arXiv 抓 HTML 版，轉成 Markdown 後只留摘要、導論、方法章和結論，圖表和參考文獻拿掉，不然一篇就會吃掉太多 Groq 額度。
 
-標準答案寫的是：有哪些核心步驟、步驟之間誰接誰、各自對應哪個章節和公式。兩篇都在跑實驗之前就寫好，由 AI 先讀方法章節擬初稿。#todo[【待補：我逐條對照原文檢查的結果，改了哪些】];#todo[【待補：請同學獨立標一篇，算我們兩個的一致程度】];
+標準答案寫的是：有哪些核心步驟、步驟之間誰接誰、各自對應哪個章節和公式。兩篇都在跑實驗之前就寫好，由 AI 先讀方法章節擬初稿。
 
 == 3.4 怎麼算「對到」（實驗前就定好，不再改）
 
@@ -206,16 +207,11 @@
 
 我打開三次的配對檔看，後半段的訓練階段（冷啟動 → 推理導向 RL → 拒絕抽樣 → 微調 → 全場景 RL）大多接對，因為論文本來就照這個順序寫。接錯的集中在兩個地方。一是前半段 GRPO 的抽樣、獎勵、優勢這幾步，論文先講公式才講獎勵，系統前兩次照著論文的順序排，第 3 次排對了，分數就上去了。二是平行的支線，例如蒸餾應該接在 80 萬筆資料後面，兩組三次都沒接對，大多接成一條直線。
 
-== 4.3 同學試用的感想
-
-
-#todo[【待補：2–3 位同學分別用兩種圖讀方法章節的感想】];
-
 
 = 5. 結果代表什麼
 
 
-#strong[圖小很多，步驟沒漏多少。]; 每張圖從 27～36 個方塊降到 4～5 個，節點召回率 BERT 從 0.90 變 0.87，DeepSeek-R1 兩組都是 0.97。圖變小是不是真的比較好讀，還要看同學試用的感想。
+#strong[圖小很多，步驟沒漏多少。]; 每張圖從 27～36 個方塊降到 4～5 個，節點召回率 BERT 從 0.90 變 0.87，DeepSeek-R1 兩組都是 0.97。不過這只代表圖比較小，是不是真的比較好讀，這次沒有測。
 
 #strong[出處的差距沒有表上看起來那麼大。]; 照原本的算法，我的系統兩篇都贏很多（BERT 1.00 比 0.33，DeepSeek-R1 0.80 比 0.54）。但我回頭看才發現這樣比不太公平：論文裡有些小節沒有編號，標準答案用的是系統自己取的代號，對照組只寫「3.1」就被算錯。所以我補算一次，沒有編號的小節只要標到前一個有編號的章節也算對：
 
@@ -259,7 +255,7 @@ BERT 還是我的系統比較準，DeepSeek-R1 則是對照組略高。比較保
 
 
 - 正式測試只有兩篇論文、每篇 3 次，樣本很少，只能看出趨勢。
-- 配對是模型幫忙判斷的，可能會判錯。每次的配對我都有存下來可以抽查。#todo[【待補：抽查幾份、改了幾筆】];
+- 配對是模型幫忙判斷的，可能會判錯。每次的配對都有存下來，可以打開來看。
 - 出處正確率目前只比對章節和公式編號有沒有對上，內容是不是真的貼切還要人看。
 - 自動檢查只抓得到「不存在的編號」，編號存在但用錯地方抓不到。
 - 只吃整理好的 Markdown，沒處理 PDF 轉文字會遇到的跨欄斷行、符號亂掉等問題（發想報告時就是這樣規劃的）。
@@ -304,7 +300,7 @@ BERT 還是我的系統比較準，DeepSeek-R1 則是對照組略高。比較保
 = 相關連結
 
 
-- Demo 影片（YouTube）：#todo[【待補】];
+- Demo 影片（YouTube）：#link("https://youtu.be/jUbH7Ufqtn4");
 - 系統網址：#link("https://paperflow-cgt5.onrender.com");
 - GitHub 原始碼：#link("https://github.com/Wallen01/paperflow");
 - 標準答案：#link("https://github.com/Wallen01/paperflow/tree/main/eval");
