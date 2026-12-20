@@ -1,0 +1,72 @@
+{
+  "parent": "M4",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "遮蔽替換策略",
+        "detail": "根據機率將選中的 token 換成 [MASK]、隨機或保持不變",
+        "input": "遮蔽後的序列",
+        "output": "處理過的序列",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "80% of the time",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "取得隱藏向量",
+        "detail": "將序列輸入雙向模型，得到每個 token 的隱藏向量",
+        "input": "處理過的序列",
+        "output": "隱藏向量",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "hidden vectors",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "預測詞彙",
+        "detail": "對遮蔽位置的隱藏向量做 softmax，得到詞彙分布",
+        "input": "隱藏向量",
+        "output": "詞彙預測",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "output softmax",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "task-1-masked-lm"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1307,
+    "output_tokens": 1580,
+    "seconds": 24.78
+  },
+  "seconds": 24.78
+}

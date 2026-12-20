@@ -1,0 +1,104 @@
+{
+  "parent": "S4",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "資料前處理",
+        "detail": "影像做 resize、crop、顏色增強等",
+        "input": "設計好的 Residual 網路",
+        "output": "前處理後的圖像",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "shorter side",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "加入 BN",
+        "detail": "每層卷積後加入 batch normalization",
+        "input": "前處理後的圖像",
+        "output": "加入 BN 的特徵圖",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "BN right after",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "權重初始化",
+        "detail": "依文獻初始化權重，從頭訓練",
+        "input": "加入 BN 的特徵圖",
+        "output": "已初始化的模型",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "initialize the",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "SGD 訓練",
+        "detail": "使用 SGD、batch 256、momentum0.9、weight decay0.0001",
+        "input": "已初始化的模型",
+        "output": "訓練中的模型參數",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "use SGD with",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "學習率調整與結束",
+        "detail": "LR 0.1，錯誤停滯除 10，訓練至 60×10^4 次",
+        "input": "訓練中的模型參數",
+        "output": "訓練好的模型參數",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "learning rate",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.4"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1149,
+    "output_tokens": 1970,
+    "seconds": 3.27
+  },
+  "seconds": 3.28
+}

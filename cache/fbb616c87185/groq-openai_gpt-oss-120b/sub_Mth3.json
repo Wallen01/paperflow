@@ -1,0 +1,104 @@
+{
+  "parent": "Mth3",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "啟動 RL 訓練",
+        "detail": "在冷啟動微調模型上套用與 DeepSeek‑R1‑Zero 相同的大規模 RL 訓練流程",
+        "input": "冷啟動微調模型",
+        "output": "進入 RL 訓練的模型",
+        "section": "2.3.2",
+        "equations": [],
+        "evidence": "apply the same large-scale reinforcement learning training process",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "加入語言一致性獎勵",
+        "detail": "為避免 CoT 語言混雜，加入語言一致性獎勵，計算目標語言詞比例",
+        "input": "進入 RL 訓練的模型",
+        "output": "加入語言一致性獎勵的模型",
+        "section": "2.3.2",
+        "equations": [],
+        "evidence": "language consistency reward",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "計算最終獎勵",
+        "detail": "將推理任務正確率與語言一致性獎勵相加形成最終獎勵",
+        "input": "加入語言一致性獎勵的模型",
+        "output": "具備最終獎勵的模型",
+        "section": "2.3.2",
+        "equations": [],
+        "evidence": "combine the accuracy of reasoning tasks and the reward",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "RL 訓練至收斂",
+        "detail": "在最終獎勵指導下持續進行 RL 訓練，直至推理任務收斂",
+        "input": "具備最終獎勵的模型",
+        "output": "收斂的模型檢查點",
+        "section": "2.3.2",
+        "equations": [],
+        "evidence": "until it achieves convergence on reasoning tasks",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "產出模型檢查點",
+        "detail": "保存 RL 迭代的模型檢查點",
+        "input": "收斂的模型檢查點",
+        "output": "RL 迭代的模型檢查點",
+        "section": "2.3.2",
+        "equations": [],
+        "evidence": "until it achieves convergence on reasoning tasks",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "2.3.2"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1124,
+    "output_tokens": 1847,
+    "seconds": 16.95
+  },
+  "seconds": 16.96
+}

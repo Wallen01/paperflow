@@ -1,0 +1,104 @@
+{
+  "parent": "M6",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "載入預訓練模型與標記資料",
+        "detail": "把預訓練的 BERT 與標記資料一起讀入",
+        "input": "預訓練模型 + 標記資料",
+        "output": "BERT 與任務輸入結合",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "plug in the task-specific inputs and outputs into BERT",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "插入任務特定輸入",
+        "detail": "將句子 A、B 等任務輸入放入 BERT",
+        "input": "BERT 與任務輸入結合",
+        "output": "BERT 處理後的隱層表示",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "At the input, sentence A and sentence B",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "端對端微調所有參數",
+        "detail": "在所有參數上進行端到端的 fine-tuning",
+        "input": "BERT 處理後的隱層表示",
+        "output": "微調後的 BERT 表示",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "fine-tune all the parameters end-to-end",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "根據任務類型選擇輸出層",
+        "detail": "token 任務用 token 輸出層，分類任務用 [CLS] 輸出層",
+        "input": "微調後的 BERT 表示",
+        "output": "任務輸出層輸出",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "token representations are fed into an output layer",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "產生任務特定模型",
+        "detail": "結合微調後的 BERT 與任務輸出層得到最終模型",
+        "input": "任務輸出層輸出",
+        "output": "任務特定模型",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "the [CLS] representation is fed into an output layer",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.2"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1222,
+    "output_tokens": 1584,
+    "seconds": 12.82
+  },
+  "seconds": 17.82
+}

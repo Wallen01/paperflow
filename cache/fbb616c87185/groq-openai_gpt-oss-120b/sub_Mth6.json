@@ -1,0 +1,59 @@
+{
+  "parent": "Mth6",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "使用 800k 樣本微調基礎模型",
+        "detail": "使用 DeepSeek‑R1 產生的 800k 樣本直接微調 Qwen、Llama 等開源模型",
+        "input": "DeepSeek‑R1 產生的 800k 樣本",
+        "output": "微調後的基礎模型",
+        "section": "2.4",
+        "equations": [],
+        "evidence": "directly fine‑tuned",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "僅使用 SFT 完成蒸餾",
+        "detail": "對微調後的模型僅應用 SFT，不加入 RL，得到具備推理能力的小模型",
+        "input": "微調後的基礎模型",
+        "output": "小型 dense 模型具備推理能力",
+        "section": "2.4",
+        "equations": [],
+        "evidence": "apply only SFT",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s1 的原文片段在章節 2.4 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "2.4",
+    "2.3.3"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1286,
+    "output_tokens": 994,
+    "seconds": 35.43
+  },
+  "seconds": 35.43
+}

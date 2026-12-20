@@ -1,0 +1,74 @@
+{
+  "parent": "M1",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "接收未標記文字序列",
+        "detail": "把未標記文字序列作為模型的輸入",
+        "input": "未標記文字序列",
+        "output": "Transformer 結構設定",
+        "section": "model-architecture",
+        "equations": [],
+        "evidence": "multi-layer",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "設定模型尺寸",
+        "detail": "指定層數 L、隱藏大小 H、注意力頭數 A",
+        "input": "Transformer 結構設定",
+        "output": "具體模型參數",
+        "section": "model-architecture",
+        "equations": [],
+        "evidence": "L, H, A",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "產生 Transformer 編碼器",
+        "detail": "建立完成的多層雙向 Transformer 編碼器",
+        "input": "具體模型參數",
+        "output": "Transformer編碼器",
+        "section": "model-architecture",
+        "equations": [],
+        "evidence": "Transformer",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s2 的原文片段在章節 model-architecture 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "model-architecture"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1129,
+    "output_tokens": 1628,
+    "seconds": 2.71
+  },
+  "seconds": 2.71
+}

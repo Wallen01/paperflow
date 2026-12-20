@@ -1,0 +1,76 @@
+{
+  "parent": "Mth2",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "收集冷啟動 CoT 資料",
+        "detail": "從原始資料庫或產生方法取得大量長 CoT 範例",
+        "input": "DeepSeek-V3-Base + 冷啟動 CoT 資料",
+        "output": "收集的冷啟動 CoT 資料",
+        "section": "2.3.1",
+        "equations": [],
+        "evidence": "我們收集了成千",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "設計可讀格式",
+        "detail": "將 CoT 依特定 pattern 包含推理與摘要，提升可讀性",
+        "input": "收集的冷啟動 CoT 資料",
+        "output": "可讀的冷啟動資料（含 special_token）",
+        "section": "2.3.1",
+        "equations": [],
+        "evidence": "我們定義輸出格式",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "微調基礎模型",
+        "detail": "使用可讀的冷啟動資料微調 DeepSeek-V3-Base，得到 RL 起始模型",
+        "input": "DeepSeek-V3-Base + 可讀的冷啟動資料（含 special_token）",
+        "output": "微調後的模型作為 RL 起點",
+        "section": "2.3.1",
+        "equations": [],
+        "evidence": "微調 DeepSeek-V3-Base",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s1 的原文片段在章節 2.3.1 找不到完全相同的句子（只提醒，不退回）",
+        "節點 s2 的原文片段在章節 2.3.1 找不到完全相同的句子（只提醒，不退回）",
+        "節點 s3 的原文片段在章節 2.3.1 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "2.3.1"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1267,
+    "output_tokens": 867,
+    "seconds": 37.69
+  },
+  "seconds": 37.7
+}

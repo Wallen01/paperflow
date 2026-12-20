@@ -1,0 +1,164 @@
+{
+  "flow": {
+    "nodes": [
+      {
+        "id": "Mot1",
+        "label": "解決單向模型限制",
+        "detail": "現有預訓練模型只能單向，限制表現",
+        "input": "未標記文字",
+        "output": "需要雙向表徵",
+        "section": "1",
+        "equations": [],
+        "evidence": "unidirectional",
+        "stage": "motivation",
+        "unverified": false,
+        "expandable": false
+      },
+      {
+        "id": "M1",
+        "label": "模型架構",
+        "detail": "使用多層雙向Transformer",
+        "input": "未標記文字序列",
+        "output": "Transformer編碼器",
+        "section": "model-architecture",
+        "equations": [],
+        "evidence": "bidirectional",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M2",
+        "label": "輸入輸出表示",
+        "detail": "同時支援單句與句對",
+        "input": "文字序列",
+        "output": "結合[CLS],[SEP]的表示",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "sentence pair",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M3",
+        "label": "預訓練",
+        "detail": "在無標記資料上以兩任務訓練",
+        "input": "未標記文字",
+        "output": "預訓練模型參數",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "pre-train BERT",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M4",
+        "label": "遮蔽語言模型",
+        "detail": "隨機遮蔽詞彙並預測",
+        "input": "遮蔽後的序列",
+        "output": "詞彙預測",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "Masked LM",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M5",
+        "label": "下一句預測",
+        "detail": "學習句子關係",
+        "input": "句對",
+        "output": "關係預測",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "Next Sentence",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "M6",
+        "label": "微調",
+        "detail": "使用標記資料微調特定任務",
+        "input": "預訓練模型 + 標記資料",
+        "output": "任務特定模型",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "Fine-tuning",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "Res1",
+        "label": "實驗結果",
+        "detail": "在多項任務上創新SOTA",
+        "input": "微調模型",
+        "output": "高精度結果",
+        "section": "6",
+        "equations": [],
+        "evidence": "bidirectional",
+        "stage": "result",
+        "unverified": false,
+        "expandable": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "Mot1",
+        "to": "M1",
+        "label": ""
+      },
+      {
+        "from": "M1",
+        "to": "M2",
+        "label": ""
+      },
+      {
+        "from": "M2",
+        "to": "M3",
+        "label": ""
+      },
+      {
+        "from": "M3",
+        "to": "M4",
+        "label": ""
+      },
+      {
+        "from": "M4",
+        "to": "M5",
+        "label": ""
+      },
+      {
+        "from": "M5",
+        "to": "M6",
+        "label": ""
+      },
+      {
+        "from": "M6",
+        "to": "Res1",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 2586,
+    "output_tokens": 1652,
+    "seconds": 3.04
+  },
+  "seconds": 3.04
+}

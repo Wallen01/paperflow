@@ -1,0 +1,154 @@
+{
+  "parent": "M3",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "讀取未標記文字",
+        "detail": "把未標記文字切成 WordPiece token 序列",
+        "input": "未標記文字",
+        "output": "token序列",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "pre-train BERT using two unsupervised tasks",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "隨機遮蔽",
+        "detail": "隨機遮蔽 15% token，替換為 [MASK]/隨機/不變",
+        "input": "token序列",
+        "output": "遮蔽後序列",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "mask 15% of all WordPiece tokens",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "編碼取得隱向量",
+        "detail": "用 Transformer 編碼得到隱藏向量",
+        "input": "遮蔽後序列",
+        "output": "隱向量",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "final hidden vectors corresponding to the mask tokens",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "預測遮蔽詞",
+        "detail": "以 softmax 預測被遮蔽的原始詞彙，計算 cross‑entropy loss",
+        "input": "隱向量",
+        "output": "MLM loss",
+        "section": "task-1-masked-lm",
+        "equations": [],
+        "evidence": "fed into an output softmax over the vocabulary",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "產生句子對",
+        "detail": "建立 (A,B) 句子對，50% 為相鄰句子，50% 為隨機句子",
+        "input": "token序列",
+        "output": "句子對標記",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "B is the actual next sentence that follows A",
+        "unverified": false
+      },
+      {
+        "id": "s6",
+        "label": "NSP 預測",
+        "detail": "用 CLS 向量預測句子關係，計算 NSP loss",
+        "input": "句子對標記",
+        "output": "NSP loss",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "$C$ is used for next sentence prediction (NSP)",
+        "unverified": false
+      },
+      {
+        "id": "s7",
+        "label": "參數更新",
+        "detail": "結合 MLM 與 NSP loss，更新模型參數",
+        "input": "MLM loss, NSP loss",
+        "output": "更新後模型參數",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "pre-train BERT using two unsupervised tasks",
+        "unverified": false
+      },
+      {
+        "id": "s8",
+        "label": "輸出預訓練模型",
+        "detail": "輸出最終的預訓練模型參數",
+        "input": "更新後模型參數",
+        "output": "預訓練模型參數",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "pre-train BERT using two unsupervised tasks",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      },
+      {
+        "from": "s5",
+        "to": "s6",
+        "label": ""
+      },
+      {
+        "from": "s6",
+        "to": "s7",
+        "label": ""
+      },
+      {
+        "from": "s7",
+        "to": "s8",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.1",
+    "task-1-masked-lm",
+    "task-2-next-sentence-prediction-nsp"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1740,
+    "output_tokens": 2226,
+    "seconds": 19.8
+  },
+  "seconds": 30.81
+}

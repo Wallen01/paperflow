@@ -1,0 +1,131 @@
+{
+  "parent": "Mth1",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "載入基礎模型",
+        "detail": "把 DeepSeek-V3-Base 作為舊策略模型",
+        "input": "DeepSeek-V3-Base 基礎模型",
+        "output": "舊策略模型 π_{θ_{old}}",
+        "section": "2.2",
+        "equations": [],
+        "evidence": "DeepSeek-R1",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "采樣群組輸出",
+        "detail": "從舊策略模型抽取一組候選答案",
+        "input": "舊策略模型 π_{θ_{old}}",
+        "output": "群組輸出 {o_i}",
+        "section": "group-relative-policy-optimization",
+        "equations": [],
+        "evidence": "samples a group",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "計算獎勵",
+        "detail": "根據規則給予正確性與格式獎勵",
+        "input": "群組輸出 {o_i}",
+        "output": "獎勵 r_i",
+        "section": "2.2.2",
+        "equations": [],
+        "evidence": "accuracy reward",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "計算優勢",
+        "detail": "以獎勵計算標準化優勢 A_i",
+        "input": "獎勵 r_i",
+        "output": "優勢 A_i",
+        "section": "2.2.1",
+        "equations": [
+          "3"
+        ],
+        "evidence": "A_{i}=\\\\frac{r",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "優化策略模型",
+        "detail": "使用 GRPO 目標更新策略模型",
+        "input": "舊策略模型 π_{θ_{old}}、優勢 A_i、群組輸出",
+        "output": "更新的策略模型 π_{θ}",
+        "section": "2.2.1",
+        "equations": [
+          "1",
+          "2"
+        ],
+        "evidence": "maximizing the",
+        "unverified": false
+      },
+      {
+        "id": "s6",
+        "label": "產出模型檢查點",
+        "detail": "得到最終的 RL 訓練模型檢查點",
+        "input": "更新的策略模型 π_{θ}",
+        "output": "RL 訓練得到的模型檢查點",
+        "section": "2.2",
+        "equations": [],
+        "evidence": "train DeepSeek",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      },
+      {
+        "from": "s5",
+        "to": "s6",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s4 的原文片段在章節 2.2.1 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "2.2",
+    "2.2.1",
+    "group-relative-policy-optimization",
+    "2.2.2",
+    "2.2.3"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1976,
+    "output_tokens": 2657,
+    "seconds": 31.42
+  },
+  "seconds": 31.42
+}

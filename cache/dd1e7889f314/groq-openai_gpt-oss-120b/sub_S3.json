@@ -1,0 +1,153 @@
+{
+  "parent": "S3",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "設計卷積層規則",
+        "detail": "設定3×3卷積與濾波器數量規則",
+        "input": "Residual blocks",
+        "output": "卷積層規則設定",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "convolutional layers mostly have 3×3 filters",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "執行下採樣",
+        "detail": "用 stride=2 的卷積做下採樣",
+        "input": "卷積層規則設定",
+        "output": "加入下採樣層",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "downsampling directly by convolutional layers that have a stride of 2",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "加入全局池化與分類層",
+        "detail": "加入全局平均池化與 1000 類全連接層",
+        "input": "加入下採樣層",
+        "output": "基礎模型結構",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "global average pooling layer",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "插入身分捷徑",
+        "detail": "在相同維度加入身份快捷連接",
+        "input": "基礎模型結構",
+        "output": "加入身份捷徑",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "insert shortcut connections",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "處理維度增長（零填充）",
+        "detail": "使用零填充的身份捷徑處理尺寸增加",
+        "input": "加入身份捷徑",
+        "output": "零填充捷徑",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "identity shortcuts (Eqn.(1))",
+        "unverified": false
+      },
+      {
+        "id": "s6",
+        "label": "處理維度增長（投影捷徑）",
+        "detail": "用 1×1 卷積的投影捷徑匹配尺寸",
+        "input": "零填充捷徑",
+        "output": "投影捷徑",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "projection shortcut in Eqn.(2)",
+        "unverified": false
+      },
+      {
+        "id": "s7",
+        "label": "完成具體層數與配置",
+        "detail": "結合所有層得到最終模型配置",
+        "input": "投影捷徑",
+        "output": "具體層數與配置的模型",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "network ends",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      },
+      {
+        "from": "s5",
+        "to": "s6",
+        "label": ""
+      },
+      {
+        "from": "s6",
+        "to": "s7",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": false,
+      "errors": [
+        "節點 s5 標註了公式 (1)，但章節 3.3 裡沒有這個編號；可用的編號：（這一節沒有公式）",
+        "節點 s6 標註了公式 (2)，但章節 3.3 裡沒有這個編號；可用的編號：（這一節沒有公式）"
+      ],
+      "warnings": [
+        "節點 s1 的原文片段在章節 3.3 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s1 的原文片段在章節 3.3 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.3"
+  ],
+  "usage": {
+    "calls": 2,
+    "input_tokens": 3353,
+    "output_tokens": 2402,
+    "seconds": 45.77
+  },
+  "seconds": 45.77
+}

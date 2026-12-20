@@ -1,0 +1,106 @@
+{
+  "parent": "Mth4",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "產生推理資料",
+        "detail": "對檢查點做拒絕抽樣，產生推理軌跡",
+        "input": "RL 迭代檢查點",
+        "output": "raw reasoning trajectories",
+        "section": "2.3.3",
+        "equations": [],
+        "evidence": "rejection sampling from the checkpoint",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "篩選推理資料",
+        "detail": "移除混雜語言、長段落與程式碼，只保留正確回應",
+        "input": "raw reasoning trajectories",
+        "output": "filtered reasoning samples",
+        "section": "reasoning-data",
+        "equations": [],
+        "evidence": "filtered out chain-of-thought with mixed languages",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "產生非推理資料",
+        "detail": "使用 DeepSeek-V3 管線與現有 SFT 資料產生寫作、翻譯等樣本",
+        "input": "filtered reasoning samples",
+        "output": "non-reasoning samples",
+        "section": "non-reasoning-data",
+        "equations": [],
+        "evidence": "reuse portions of the SFT dataset of DeepSeek-V3",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "組合資料集",
+        "detail": "將推理與非推理樣本合併成約 800k 訓練樣本",
+        "input": "filtered reasoning samples and non-reasoning samples",
+        "output": "curated dataset (~800k samples)",
+        "section": "2.3.3",
+        "equations": [],
+        "evidence": "about 800k samples",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "微調模型",
+        "detail": "用組合資料集微調 DeepSeek-V3-Base 兩個 epoch，得到擴充的 SFT 資料集與重新微調的模型",
+        "input": "curated dataset (~800k samples)",
+        "output": "擴充的 SFT 資料集與重新微調的模型",
+        "section": "2.3.3",
+        "equations": [],
+        "evidence": "fine-tune DeepSeek-V3-Base for two epochs",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "2.3.3",
+    "reasoning-data",
+    "non-reasoning-data"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1347,
+    "output_tokens": 1908,
+    "seconds": 24.41
+  },
+  "seconds": 24.41
+}

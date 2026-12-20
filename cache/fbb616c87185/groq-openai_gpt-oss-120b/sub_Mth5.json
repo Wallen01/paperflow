@@ -1,0 +1,136 @@
+{
+  "parent": "Mth5",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "二次 RL 初始化",
+        "detail": "使用獎勵訊號與多樣提示分布開始訓練",
+        "input": "含新 SFT 資料的模型",
+        "output": "加入獎勵訊號的模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "secondary reinforcement",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "推理資料使用規則獎勵",
+        "detail": "依 DeepSeek-R1-Zero 方法對數學、程式、邏輯推理使用規則式獎勵",
+        "input": "加入獎勵訊號的模型",
+        "output": "推理能力強化的模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "rule-based rewards",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "一般資料使用獎勵模型",
+        "detail": "以獎勵模型捕捉人類偏好於複雜情境",
+        "input": "推理能力強化的模型",
+        "output": "人類偏好對齊的模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "reward models to capture",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "套用 DeepSeek-V3 流程",
+        "detail": "採用相同偏好對與提示分布進行訓練",
+        "input": "人類偏好對齊的模型",
+        "output": "完整二次 RL 訓練模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "DeepSeek-V3 pipeline",
+        "unverified": false
+      },
+      {
+        "id": "s5",
+        "label": "評估有用性",
+        "detail": "僅在最終摘要上評估，提升回應實用性",
+        "input": "完整二次 RL 訓練模型",
+        "output": "有用性提升模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "focus exclusively on the final summary",
+        "unverified": false
+      },
+      {
+        "id": "s6",
+        "label": "評估安全性",
+        "detail": "評估整體回應以降低風險與有害內容",
+        "input": "有用性提升模型",
+        "output": "安全性提升模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "evaluate the entire response",
+        "unverified": false
+      },
+      {
+        "id": "s7",
+        "label": "整合產出最終模型",
+        "detail": "結合所有獎勵與資料分布，得到最終 DeepSeek‑R1 模型",
+        "input": "安全性提升模型",
+        "output": "最終的 DeepSeek‑R1 模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "train a model that",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      },
+      {
+        "from": "s4",
+        "to": "s5",
+        "label": ""
+      },
+      {
+        "from": "s5",
+        "to": "s6",
+        "label": ""
+      },
+      {
+        "from": "s6",
+        "to": "s7",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "2.3.4"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1162,
+    "output_tokens": 1986,
+    "seconds": 10.44
+  },
+  "seconds": 10.45
+}

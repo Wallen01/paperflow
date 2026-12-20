@@ -1,0 +1,60 @@
+{
+  "parent": "S2",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "接收輸入",
+        "detail": "接受 residual 與 原始向量 x 作為輸入",
+        "input": "F(x) 與 輸入 x",
+        "output": "F(x) 與 x",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "input and output vectors of the layers considered",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "元素相加",
+        "detail": "透過 shortcut 做 element‑wise 加法得到 y = F(x)+x",
+        "input": "F(x) 與 x",
+        "output": "F(x)+x",
+        "section": "3.2",
+        "equations": [
+          "1"
+        ],
+        "evidence": "y = \\mathcal{F}(\\mathbf{x},\\{W_{i}\\})+\\mathbf{x}",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s2 的原文片段在章節 3.2 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.2"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1505,
+    "output_tokens": 1297,
+    "seconds": 8.87
+  },
+  "seconds": 16.87
+}

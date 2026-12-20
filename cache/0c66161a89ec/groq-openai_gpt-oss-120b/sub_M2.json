@@ -1,0 +1,88 @@
+{
+  "parent": "M2",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "文字切分",
+        "detail": "使用 WordPiece 產生 token 序列",
+        "input": "文字序列",
+        "output": "token 序列",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "WordPiece embeddings with a 30,000 token vocabulary.",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "加入特殊標記",
+        "detail": "在序列首加 [CLS]，句對間加 [SEP]",
+        "input": "token 序列",
+        "output": "加 CLS/SEP 的序列",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "The first token of every sequence is always a special classification token ([CLS]).",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "加入段落與位置資訊",
+        "detail": "將 token、segment、position 向量相加得到 E",
+        "input": "加 CLS/SEP 的序列",
+        "output": "輸入嵌入 E",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "input representation is constructed by summing the corresponding token, segment, and position embeddings.",
+        "unverified": false
+      },
+      {
+        "id": "s4",
+        "label": "取得 CLS、SEP 表示",
+        "detail": "經 BERT 編碼後取 [CLS] 與 [SEP] 的隱向量並結合",
+        "input": "輸入嵌入 E",
+        "output": "結合[CLS],[SEP]的表示",
+        "section": "input-output-representations",
+        "equations": [],
+        "evidence": "The final hidden state corresponding to this token is used as the aggregate sequence representation.",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      },
+      {
+        "from": "s3",
+        "to": "s4",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "input-output-representations"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1200,
+    "output_tokens": 1663,
+    "seconds": 2.55
+  },
+  "seconds": 2.55
+}

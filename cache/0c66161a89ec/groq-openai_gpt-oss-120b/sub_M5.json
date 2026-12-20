@@ -1,0 +1,72 @@
+{
+  "parent": "M5",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "取樣與標記",
+        "detail": "根據 50% IsNext、50% NotNext 產生帶標籤的句對",
+        "input": "句對",
+        "output": "帶標籤句對",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "IsNext",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "句子編碼",
+        "detail": "使用 C (BERT) 將帶標籤句對編碼為向量",
+        "input": "帶標籤句對",
+        "output": "編碼向量",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "$C$ is used",
+        "unverified": false
+      },
+      {
+        "id": "s3",
+        "label": "關係預測",
+        "detail": "二元分類器預測句子關係 IsNext/NotNext",
+        "input": "編碼向量",
+        "output": "關係預測",
+        "section": "task-2-next-sentence-prediction-nsp",
+        "equations": [],
+        "evidence": "NSP",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      },
+      {
+        "from": "s2",
+        "to": "s3",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "task-2-next-sentence-prediction-nsp"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1209,
+    "output_tokens": 1566,
+    "seconds": 24.88
+  },
+  "seconds": 24.88
+}

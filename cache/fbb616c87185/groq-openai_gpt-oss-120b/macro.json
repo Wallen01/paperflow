@@ -1,0 +1,190 @@
+{
+  "flow": {
+    "nodes": [
+      {
+        "id": "M1",
+        "label": "推理能力不足，需提升",
+        "detail": "缺乏有效的推理能力提升方法，尤其在缺少監督資料時",
+        "input": "現有 LLM 模型",
+        "output": "對提升推理能力的需求",
+        "section": "1",
+        "equations": [],
+        "evidence": "effective test-time scaling remains an open question",
+        "stage": "motivation",
+        "unverified": false,
+        "expandable": false
+      },
+      {
+        "id": "Mth1",
+        "label": "DeepSeek-R1-Zero：純 RL 訓練",
+        "detail": "在無 SFT 的情況下，以大規模 RL 提升推理",
+        "input": "DeepSeek-V3-Base 基礎模型",
+        "output": "RL 訓練得到的模型檢查點",
+        "section": "2.2",
+        "equations": [],
+        "evidence": "pure reinforcement learning (RL) without supervised fine‑tuning (SFT)",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "Mth2",
+        "label": "冷啟動資料微調",
+        "detail": "收集少量長 CoT 資料，微調基礎模型作為 RL 演員",
+        "input": "DeepSeek-V3-Base + 冷啟動 CoT 資料",
+        "output": "微調後的模型作為 RL 起點",
+        "section": "2.3.1",
+        "equations": [],
+        "evidence": "collecting thousands of cold‑start data to fine‑tune the DeepSeek‑V3‑Base model",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "Mth3",
+        "label": "推理導向 RL",
+        "detail": "在冷啟動模型上進行大規模 RL，提升推理能力",
+        "input": "冷啟動微調模型",
+        "output": "RL 迭代的模型檢查點",
+        "section": "2.3.2",
+        "equations": [],
+        "evidence": "apply the same large‑scale reinforcement learning training process as employed in DeepSeek‑R1‑Zero",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "Mth4",
+        "label": "拒絕抽樣與 SFT 資料生成",
+        "detail": "從 RL 檢查點收集 SFT 資料，結合其他領域資料再微調",
+        "input": "RL 迭代檢查點",
+        "output": "擴充的 SFT 資料集與重新微調的模型",
+        "section": "2.3.3",
+        "equations": [],
+        "evidence": "utilize the resulting checkpoint to collect SFT data ... and then retrain",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "Mth5",
+        "label": "全場景二次 RL",
+        "detail": "針對所有情境進行二次 RL，以提升有用性與安全性",
+        "input": "含新 SFT 資料的模型",
+        "output": "最終的 DeepSeek‑R1 模型",
+        "section": "2.3.4",
+        "equations": [],
+        "evidence": "secondary reinforcement learning stage aimed at improving the model’s helpfulness and harmlessness",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "Mth6",
+        "label": "蒸餾至小模型",
+        "detail": "使用 DeepSeek‑R1 產生 800k 樣本，微調 Qwen/Llama 小模型",
+        "input": "DeepSeek‑R1 產生的 800k 樣本",
+        "output": "小型 dense 模型具備推理能力",
+        "section": "2.4",
+        "equations": [],
+        "evidence": "directly fine‑tuned open‑source models like Qwen and Llama using the 800k samples",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "R1",
+        "label": "DeepSeek‑R1 推理表現與 o1 相當",
+        "detail": "在多項推理基準上達到與 OpenAI‑o1‑1217 相近的表現",
+        "input": "最終 DeepSeek‑R1 模型",
+        "output": "推理基準分數",
+        "section": "5",
+        "equations": [],
+        "evidence": "DeepSeek‑R1 achieves performance comparable to OpenAI‑o1‑1217",
+        "stage": "result",
+        "unverified": false,
+        "expandable": false
+      },
+      {
+        "id": "R2",
+        "label": "小模型蒸餾效果顯著",
+        "detail": "蒸餾的 14B 模型在數學基準上超越現有開源模型",
+        "input": "蒸餾後的小模型",
+        "output": "在 AIME、MATH 等基準的高分",
+        "section": "5",
+        "equations": [],
+        "evidence": "Distilled 14B model outperforms state‑of‑the‑art",
+        "stage": "result",
+        "unverified": false,
+        "expandable": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "M1",
+        "to": "Mth1",
+        "label": ""
+      },
+      {
+        "from": "Mth1",
+        "to": "Mth2",
+        "label": ""
+      },
+      {
+        "from": "Mth2",
+        "to": "Mth3",
+        "label": ""
+      },
+      {
+        "from": "Mth3",
+        "to": "Mth4",
+        "label": ""
+      },
+      {
+        "from": "Mth4",
+        "to": "Mth5",
+        "label": ""
+      },
+      {
+        "from": "Mth5",
+        "to": "Mth6",
+        "label": ""
+      },
+      {
+        "from": "Mth6",
+        "to": "R1",
+        "label": ""
+      },
+      {
+        "from": "R1",
+        "to": "R2",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 Mth1 的原文片段在章節 2.2 找不到完全相同的句子（只提醒，不退回）",
+        "節點 Mth2 的原文片段在章節 2.3.1 找不到完全相同的句子（只提醒，不退回）",
+        "節點 Mth3 的原文片段在章節 2.3.2 找不到完全相同的句子（只提醒，不退回）",
+        "節點 Mth4 的原文片段在章節 2.3.3 找不到完全相同的句子（只提醒，不退回）",
+        "節點 Mth6 的原文片段在章節 2.4 找不到完全相同的句子（只提醒，不退回）",
+        "節點 R1 的原文片段在章節 5 找不到完全相同的句子（只提醒，不退回）",
+        "節點 R2 的原文片段在章節 5 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 3384,
+    "output_tokens": 3522,
+    "seconds": 40.14
+  },
+  "seconds": 40.14
+}

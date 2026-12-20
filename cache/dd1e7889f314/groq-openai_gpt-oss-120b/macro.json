@@ -1,0 +1,131 @@
+{
+  "flow": {
+    "nodes": [
+      {
+        "id": "M1",
+        "label": "訓練困難與退化問題",
+        "detail": "說明深層網路訓練會出現梯度消失與精度退化",
+        "input": "原始影像資料",
+        "output": "需要更有效的學習框架",
+        "section": "1",
+        "equations": [],
+        "evidence": "Deeper neural networks are more difficult to train.",
+        "stage": "motivation",
+        "unverified": false,
+        "expandable": false
+      },
+      {
+        "id": "S1",
+        "label": "殘差學習概念",
+        "detail": "將要學的函數表達為 F(x)=H(x)-x",
+        "input": "輸入特徵向量 x",
+        "output": "殘差函數 F(x)",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "Let us consider H(x) as an underlying mapping",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "S2",
+        "label": "Shortcut 身分映射",
+        "detail": "使用恆等捷徑把輸入直接加回",
+        "input": "F(x) 與 輸入 x",
+        "output": "F(x)+x",
+        "section": "3.2",
+        "equations": [],
+        "evidence": "Identity mapping by shortcuts",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "S3",
+        "label": "網路結構設計",
+        "detail": "以 residual block 組成深層網路",
+        "input": "Residual blocks",
+        "output": "具體層數與配置的模型",
+        "section": "3.3",
+        "equations": [],
+        "evidence": "We describe two models for ImageNet",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "S4",
+        "label": "實作與訓練",
+        "detail": "依照 ImageNet 流程做資料前處理與 SGD",
+        "input": "設計好的 Residual 網路",
+        "output": "訓練好的模型參數",
+        "section": "3.4",
+        "equations": [],
+        "evidence": "Our implementation for ImageNet follows the practice",
+        "stage": "method",
+        "unverified": false,
+        "expandable": true
+      },
+      {
+        "id": "R1",
+        "label": "高精度影像分類結果",
+        "detail": "ensemble 達 3.57% top‑5 錯誤率",
+        "input": "訓練好的模型參數",
+        "output": "測試集的分類預測與 3.57% 錯誤率",
+        "section": "abstract",
+        "equations": [],
+        "evidence": "An ensemble of these residual nets achieves 3.57% error",
+        "stage": "result",
+        "unverified": false,
+        "expandable": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "M1",
+        "to": "S1",
+        "label": ""
+      },
+      {
+        "from": "S1",
+        "to": "S2",
+        "label": ""
+      },
+      {
+        "from": "S2",
+        "to": "S3",
+        "label": ""
+      },
+      {
+        "from": "S3",
+        "to": "S4",
+        "label": ""
+      },
+      {
+        "from": "S4",
+        "to": "R1",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 M1 的原文片段在章節 1 找不到完全相同的句子（只提醒，不退回）",
+        "節點 S1 的原文片段在章節 3.1 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 2459,
+    "output_tokens": 2025,
+    "seconds": 15.29
+  },
+  "seconds": 15.29
+}

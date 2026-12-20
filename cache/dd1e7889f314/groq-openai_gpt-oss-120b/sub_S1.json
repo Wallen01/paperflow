@@ -1,0 +1,58 @@
+{
+  "parent": "S1",
+  "flow": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "定義原始映射 H(x)",
+        "detail": "把輸入特徵向量 x 定義為原始映射 H(x) 的輸入",
+        "input": "輸入特徵向量 x",
+        "output": "原始映射 H(x)",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "Let us consider $\\mathcal{H}(\\mathbf{x})$",
+        "unverified": false
+      },
+      {
+        "id": "s2",
+        "label": "計算殘差函數 F(x)",
+        "detail": "用 H(x)-x 得到殘差函數 F(x)",
+        "input": "原始映射 H(x) 與 輸入特徵向量 x",
+        "output": "殘差函數 F(x)",
+        "section": "3.1",
+        "equations": [],
+        "evidence": "as $\\mathcal{F}(\\mathbf{x}):=\\mathcal{H}(\\mathbf{x})-\\mathbf{x}$",
+        "unverified": false
+      }
+    ],
+    "edges": [
+      {
+        "from": "s1",
+        "to": "s2",
+        "label": ""
+      }
+    ]
+  },
+  "status": "verified",
+  "checks": [
+    {
+      "attempt": 0,
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "節點 s2 的原文片段在章節 3.1 找不到完全相同的句子（只提醒，不退回）"
+      ],
+      "bad_nodes": []
+    }
+  ],
+  "context_sections": [
+    "3.1"
+  ],
+  "usage": {
+    "calls": 1,
+    "input_tokens": 1333,
+    "output_tokens": 1128,
+    "seconds": 29.64
+  },
+  "seconds": 36.65
+}
