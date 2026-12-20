@@ -1,0 +1,425 @@
+{
+  "nodes": [
+    {
+      "id": "M1__s1",
+      "label": "起始模型",
+      "detail": "使用 DeepSeek‑V3‑Base 作為基礎模型",
+      "input": "DeepSeek‑V3‑Base 基礎模型",
+      "output": "base model",
+      "section": "2.1",
+      "equations": [],
+      "evidence": "base model",
+      "unverified": false
+    },
+    {
+      "id": "M1__s2",
+      "label": "RL 直接訓練",
+      "detail": "使用大規模 RL 直接訓練基礎模型，無需 SFT",
+      "input": "base model",
+      "output": "RL 訓練計畫（無 SFT）",
+      "section": "2.1",
+      "equations": [],
+      "evidence": "applies RL directly to the base model without any SFT data",
+      "unverified": false
+    },
+    {
+      "id": "M2__s1",
+      "label": "設計訓練模板",
+      "detail": "根據表 1 設計簡單模板，引導模型先思考再給答案",
+      "input": "基礎模型",
+      "output": "訓練模板",
+      "section": "2.2.3",
+      "equations": [],
+      "evidence": "designing a straightforward template",
+      "unverified": false
+    },
+    {
+      "id": "M2__s2",
+      "label": "產生輸出群組",
+      "detail": "依據模板，使用舊策略抽樣多個答案",
+      "input": "訓練模板",
+      "output": "輸出群組",
+      "section": "group-relative-policy-optimization",
+      "equations": [],
+      "evidence": "GRPO samples a group of outputs",
+      "unverified": false
+    },
+    {
+      "id": "M2__s3",
+      "label": "計算獎勵",
+      "detail": "用規則式獎勵模型評估正確性與格式",
+      "input": "輸出群組",
+      "output": "獎勵",
+      "section": "2.2.2",
+      "equations": [],
+      "evidence": "The reward is the source of the training signal",
+      "unverified": false
+    },
+    {
+      "id": "M2__s4",
+      "label": "計算優勢 A_i",
+      "detail": "以群組獎勵算出 advantage",
+      "input": "獎勵",
+      "output": "優勢 A_i",
+      "section": "2.2.2",
+      "equations": [],
+      "evidence": "A_i = (r_i-mean)/std",
+      "unverified": false
+    },
+    {
+      "id": "M2__s5",
+      "label": "策略更新",
+      "detail": "使用 GRPO 目標最大化，更新政策模型",
+      "input": "優勢 A_i",
+      "output": "更新後的模型",
+      "section": "group-relative-policy-optimization",
+      "equations": [
+        "1",
+        "2"
+      ],
+      "evidence": "optimizes the policy model",
+      "unverified": false
+    },
+    {
+      "id": "M2__s6",
+      "label": "得到 DeepSeek‑R1‑Zero 模型",
+      "detail": "經多輪 RL 訓練產出最終模型",
+      "input": "更新後的模型",
+      "output": "DeepSeek‑R1‑Zero 模型",
+      "section": "2.2",
+      "equations": [],
+      "evidence": "To train DeepSeek-R1-Zero",
+      "unverified": false
+    },
+    {
+      "id": "M3__s1",
+      "label": "收集冷啟動 CoT 資料",
+      "detail": "收集少量長 CoT 資料作為冷啟動資料",
+      "input": "冷啟動 CoT 資料",
+      "output": "收集的冷啟動資料",
+      "section": "2.3.1",
+      "equations": [],
+      "evidence": "collect a small",
+      "unverified": false
+    },
+    {
+      "id": "M3__s2",
+      "label": "設計可讀格式",
+      "detail": "定義包含 CoT 與摘要的特別標記格式",
+      "input": "收集的冷啟動資料",
+      "output": "格式化的冷啟動資料",
+      "section": "2.3.1",
+      "equations": [],
+      "evidence": "readable",
+      "unverified": false
+    },
+    {
+      "id": "M3__s3",
+      "label": "過濾與後處理",
+      "detail": "過濾非讀者友好回應並人工後處理",
+      "input": "格式化的冷啟動資料",
+      "output": "可讀的冷啟動資料",
+      "section": "2.3.1",
+      "equations": [],
+      "evidence": "filters out",
+      "unverified": false
+    },
+    {
+      "id": "M3__s4",
+      "label": "微調模型",
+      "detail": "用可讀的冷啟動資料微調模型作為 RL 演員",
+      "input": "可讀的冷啟動資料",
+      "output": "微調後的模型作為 RL 演員",
+      "section": "2.3.1",
+      "equations": [],
+      "evidence": "fine‑tune model",
+      "unverified": false
+    },
+    {
+      "id": "M4__s1",
+      "label": "大規模RL訓練",
+      "detail": "對微調後模型套用與DeepSeek-R1-Zero相同的大規模強化學習",
+      "input": "微調後模型",
+      "output": "RL訓練模型",
+      "section": "2.3.2",
+      "equations": [],
+      "evidence": "large-scale RL",
+      "unverified": false
+    },
+    {
+      "id": "M4__s2",
+      "label": "語言一致性獎勵",
+      "detail": "加入語言一致性獎勵以減少語言混雜",
+      "input": "RL訓練模型",
+      "output": "加入獎勵的模型",
+      "section": "2.3.2",
+      "equations": [],
+      "evidence": "language reward",
+      "unverified": false
+    },
+    {
+      "id": "M4__s3",
+      "label": "獎勵合併",
+      "detail": "將推理正確性與語言一致性獎勵相加形成最終獎勵",
+      "input": "加入獎勵的模型",
+      "output": "最終獎勵函數",
+      "section": "2.3.2",
+      "equations": [],
+      "evidence": "final reward",
+      "unverified": false
+    },
+    {
+      "id": "M4__s4",
+      "label": "推理導向RL收斂",
+      "detail": "使用最終獎勵進行RL訓練至推理任務收斂",
+      "input": "最終獎勵函數",
+      "output": "推理優化的檢查點",
+      "section": "2.3.2",
+      "equations": [],
+      "evidence": "convergence",
+      "unverified": false
+    },
+    {
+      "id": "M5__s1",
+      "label": "收集推理資料",
+      "detail": "從 RL 檢查點以拒絕抽樣產生推理樣本",
+      "input": "RL 檢查點",
+      "output": "推理資料樣本",
+      "section": "reasoning-data",
+      "equations": [],
+      "evidence": "rejection",
+      "unverified": false
+    },
+    {
+      "id": "M5__s2",
+      "label": "篩選推理資料",
+      "detail": "去除混雜語言、長段落、程式碼等雜訊",
+      "input": "推理資料樣本",
+      "output": "已篩選推理樣本",
+      "section": "reasoning-data",
+      "equations": [],
+      "evidence": "filtered out",
+      "unverified": false
+    },
+    {
+      "id": "M5__s3",
+      "label": "收集非推理資料並合併",
+      "detail": "使用 DeepSeek-V3 pipeline 取得寫作等非推理樣本，與已篩選推理樣本合併",
+      "input": "已篩選推理樣本",
+      "output": "合併資料集（約 800k 樣本）",
+      "section": "non-reasoning-data",
+      "equations": [],
+      "evidence": "DeepSeek-V3",
+      "unverified": false
+    },
+    {
+      "id": "M5__s4",
+      "label": "微調模型",
+      "detail": "在合併資料集上微調兩個 epoch，得到擴增 SFT 資料集與重新微調模型",
+      "input": "合併資料集（約 800k 樣本）",
+      "output": "擴增 SFT 資料集與重新微調模型",
+      "section": "2.3.3",
+      "equations": [],
+      "evidence": "fine-tune",
+      "unverified": false
+    },
+    {
+      "id": "M6__s1",
+      "label": "建立二次 RL 框架",
+      "detail": "建立結合獎勵訊號與多樣提示的訓練環境",
+      "input": "重新微調模型與多領域資料",
+      "output": "訓練框架與獎勵訊號配置",
+      "section": "2.3.4",
+      "equations": [],
+      "evidence": "train the model using a combination of reward signals and diverse prompt distributions",
+      "unverified": false
+    },
+    {
+      "id": "M6__s2",
+      "label": "推理資料規則獎勵",
+      "detail": "使用規則式獎勵加強數學、程式、邏輯推理",
+      "input": "訓練框架與獎勵訊號配置",
+      "output": "推理資料的獎勵加強",
+      "section": "2.3.4",
+      "equations": [],
+      "evidence": "utilizes rule-based rewards to guide the learning process in math, code, and logical reasoning domains",
+      "unverified": false
+    },
+    {
+      "id": "M6__s3",
+      "label": "一般資料偏好獎勵",
+      "detail": "使用 reward models 捕捉人類偏好於一般情境",
+      "input": "推理資料的獎勵加強",
+      "output": "一般資料的獎勵加強",
+      "section": "2.3.4",
+      "equations": [],
+      "evidence": "resort to reward models to capture human preferences in complex and nuanced scenarios",
+      "unverified": false
+    },
+    {
+      "id": "M6__s4",
+      "label": "幫助性與無害性評估",
+      "detail": "聚焦摘要的幫助性並評估全回應的無害性",
+      "input": "一般資料的獎勵加強",
+      "output": "整合獎勵與評估的模型訓練結果",
+      "section": "2.3.4",
+      "equations": [],
+      "evidence": "focus exclusively on the final summary",
+      "unverified": false
+    },
+    {
+      "id": "M6__s5",
+      "label": "產出最終模型",
+      "detail": "整合獎勵與多樣資料分布完成最終模型訓練",
+      "input": "整合獎勵與評估的模型訓練結果",
+      "output": "最終 DeepSeek‑R1 模型",
+      "section": "2.3.4",
+      "equations": [],
+      "evidence": "integration of reward signals and diverse data distributions enables us to train a model",
+      "unverified": false
+    },
+    {
+      "id": "M7__s1",
+      "label": "選擇基礎模型",
+      "detail": "挑選要蒸餾的開源模型，如 Qwen、Llama 系列",
+      "input": "DeepSeek‑R1 與 800k 蒸餾樣本",
+      "output": "選定的基礎開源模型",
+      "section": "2.4",
+      "equations": [],
+      "evidence": "The base models we use here are Qwen2.5-Math-1.5B, ...",
+      "unverified": false
+    },
+    {
+      "id": "M7__s2",
+      "label": "直接微調模型",
+      "detail": "使用 800k 蒸餾樣本對基礎模型做微調",
+      "input": "選定的基礎開源模型",
+      "output": "微調後的模型",
+      "section": "2.4",
+      "equations": [],
+      "evidence": "we directly fine-tuned open-source models like Qwen and Llama using the 800k samples curated with DeepSeek-R1",
+      "unverified": false
+    },
+    {
+      "id": "M7__s3",
+      "label": "僅做 SFT",
+      "detail": "對微調模型僅執行監督式微調 (SFT)，不使用 RL",
+      "input": "微調後的模型",
+      "output": "具推理能力的小型 dense 模型",
+      "section": "2.4",
+      "equations": [],
+      "evidence": "we apply only SFT and do not include an RL stage",
+      "unverified": false
+    }
+  ],
+  "edges": [
+    [
+      "M1__s1",
+      "M1__s2"
+    ],
+    [
+      "M2__s1",
+      "M2__s2"
+    ],
+    [
+      "M2__s2",
+      "M2__s3"
+    ],
+    [
+      "M2__s3",
+      "M2__s4"
+    ],
+    [
+      "M2__s4",
+      "M2__s5"
+    ],
+    [
+      "M2__s5",
+      "M2__s6"
+    ],
+    [
+      "M3__s1",
+      "M3__s2"
+    ],
+    [
+      "M3__s2",
+      "M3__s3"
+    ],
+    [
+      "M3__s3",
+      "M3__s4"
+    ],
+    [
+      "M4__s1",
+      "M4__s2"
+    ],
+    [
+      "M4__s2",
+      "M4__s3"
+    ],
+    [
+      "M4__s3",
+      "M4__s4"
+    ],
+    [
+      "M5__s1",
+      "M5__s2"
+    ],
+    [
+      "M5__s2",
+      "M5__s3"
+    ],
+    [
+      "M5__s3",
+      "M5__s4"
+    ],
+    [
+      "M6__s1",
+      "M6__s2"
+    ],
+    [
+      "M6__s2",
+      "M6__s3"
+    ],
+    [
+      "M6__s3",
+      "M6__s4"
+    ],
+    [
+      "M6__s4",
+      "M6__s5"
+    ],
+    [
+      "M7__s1",
+      "M7__s2"
+    ],
+    [
+      "M7__s2",
+      "M7__s3"
+    ],
+    [
+      "M1__s2",
+      "M2__s1"
+    ],
+    [
+      "M2__s6",
+      "M3__s1"
+    ],
+    [
+      "M3__s4",
+      "M4__s1"
+    ],
+    [
+      "M4__s4",
+      "M5__s1"
+    ],
+    [
+      "M5__s4",
+      "M6__s1"
+    ],
+    [
+      "M6__s5",
+      "M7__s1"
+    ]
+  ]
+}

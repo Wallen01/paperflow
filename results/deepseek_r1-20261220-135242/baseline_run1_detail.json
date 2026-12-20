@@ -1,0 +1,994 @@
+{
+  "pred": {
+    "nodes": [
+      {
+        "id": "A",
+        "label": "開始",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "B",
+        "label": "準備基礎模型 DeepSeek‑V3‑Base",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "C",
+        "label": "選擇訓練路徑",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "D",
+        "label": "設計訓練模板 (§2.2.3",
+        "section": "2.2.3",
+        "equations": []
+      },
+      {
+        "id": "E",
+        "label": "建立規則式獎勵：正確性與格式 (§2.2.2",
+        "section": "2.2.2",
+        "equations": []
+      },
+      {
+        "id": "F",
+        "label": "抽樣群組輸出 o₁…o_G (§2.2.1, 式 1",
+        "section": "2.2.1",
+        "equations": [
+          "1"
+        ]
+      },
+      {
+        "id": "G",
+        "label": "計算優勢 A_i (§2.2.1, 式 3",
+        "section": "2.2.1",
+        "equations": [
+          "3"
+        ]
+      },
+      {
+        "id": "H",
+        "label": "計算 KL 散度懲罰 (§2.2.1, 式 2",
+        "section": "2.2.1",
+        "equations": [
+          "2"
+        ]
+      },
+      {
+        "id": "I",
+        "label": "最大化 GRPO 目標 J_GRPO (§2.2.1, 式 1",
+        "section": "2.2.1",
+        "equations": [
+          "1"
+        ]
+      },
+      {
+        "id": "J",
+        "label": "更新政策模型 π_θ",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "K",
+        "label": "迭代至收斂",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "L",
+        "label": "得到 DeepSeek‑R1‑Zero 模型",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "M",
+        "label": "階段 1：冷啟動 (§2.3.1",
+        "section": "2.3.1",
+        "equations": []
+      },
+      {
+        "id": "N",
+        "label": "收集長 CoT 冷啟動資料 (§2.3.1",
+        "section": "2.3.1",
+        "equations": []
+      },
+      {
+        "id": "O",
+        "label": "使用 SFT 微調基礎模型",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "P",
+        "label": "得到冷啟動檢查點",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "Q",
+        "label": "階段 2：推理導向 RL (§2.3.2",
+        "section": "2.3.2",
+        "equations": []
+      },
+      {
+        "id": "R",
+        "label": "使用 GRPO 同前流程 (§2.2.1, 式 1",
+        "section": "2.2.1",
+        "equations": [
+          "1"
+        ]
+      },
+      {
+        "id": "S",
+        "label": "計算語言一致性獎勵（自訂）",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "T",
+        "label": "合併準確性與語言一致性獎勵 → 最終獎勵",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "U",
+        "label": "執行 RL 迭代至收斂",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "V",
+        "label": "得到推理導向 RL 檢查點",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "W",
+        "label": "階段 3：拒絕抽樣與 SFT (§2.3.3",
+        "section": "2.3.3",
+        "equations": []
+      },
+      {
+        "id": "X",
+        "label": "從檢查點產生推理樣本，使用拒絕抽樣保留正確回應",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "Y",
+        "label": "收集非推理樣本 (§2.3.3",
+        "section": "2.3.3",
+        "equations": []
+      },
+      {
+        "id": "Z",
+        "label": "合併 600k 推理 + 200k 非推理 = 800k 樣本",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AA",
+        "label": "使用 SFT 微調兩個 epoch",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AB",
+        "label": "得到多任務微調模型",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AC",
+        "label": "階段 4：全情境二次 RL (§2.3.4",
+        "section": "2.3.4",
+        "equations": []
+      },
+      {
+        "id": "AD",
+        "label": "推理資料使用規則式獎勵",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AE",
+        "label": "非推理資料使用偏好獎勵模型",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AF",
+        "label": "有用性僅評估摘要",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AG",
+        "label": "安全性評估完整回應",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AH",
+        "label": "執行 RL 訓練",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AI",
+        "label": "得到最終 DeepSeek‑R1 模型",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AJ",
+        "label": "蒸餾階段 (§2.4",
+        "section": "2.4",
+        "equations": []
+      },
+      {
+        "id": "AK",
+        "label": "使用 800k 樣本對小模型進行 SFT",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "AL",
+        "label": "產生小模型（Qwen、Llama）",
+        "section": "",
+        "equations": []
+      },
+      {
+        "id": "ZZZ",
+        "label": "結束",
+        "section": "",
+        "equations": []
+      }
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "E",
+        "F"
+      ],
+      [
+        "F",
+        "G"
+      ],
+      [
+        "G",
+        "H"
+      ],
+      [
+        "H",
+        "I"
+      ],
+      [
+        "I",
+        "J"
+      ],
+      [
+        "J",
+        "K"
+      ],
+      [
+        "K",
+        "L"
+      ],
+      [
+        "C",
+        "M"
+      ],
+      [
+        "M",
+        "N"
+      ],
+      [
+        "N",
+        "O"
+      ],
+      [
+        "O",
+        "P"
+      ],
+      [
+        "P",
+        "Q"
+      ],
+      [
+        "Q",
+        "R"
+      ],
+      [
+        "R",
+        "S"
+      ],
+      [
+        "S",
+        "T"
+      ],
+      [
+        "T",
+        "U"
+      ],
+      [
+        "U",
+        "V"
+      ],
+      [
+        "V",
+        "W"
+      ],
+      [
+        "W",
+        "X"
+      ],
+      [
+        "X",
+        "Y"
+      ],
+      [
+        "Y",
+        "Z"
+      ],
+      [
+        "Z",
+        "AA"
+      ],
+      [
+        "AA",
+        "AB"
+      ],
+      [
+        "AB",
+        "AC"
+      ],
+      [
+        "AC",
+        "AD"
+      ],
+      [
+        "AC",
+        "AE"
+      ],
+      [
+        "AD",
+        "AF"
+      ],
+      [
+        "AE",
+        "AG"
+      ],
+      [
+        "AF",
+        "AH"
+      ],
+      [
+        "AG",
+        "AH"
+      ],
+      [
+        "AH",
+        "AI"
+      ],
+      [
+        "AI",
+        "AJ"
+      ],
+      [
+        "AJ",
+        "AK"
+      ],
+      [
+        "AK",
+        "AL"
+      ],
+      [
+        "AL",
+        "ZZZ"
+      ]
+    ]
+  },
+  "mermaid": "flowchart TD\n    A[開始] --> B[準備基礎模型 DeepSeek‑V3‑Base] \n    B --> C{選擇訓練路徑}\n    \n    %% DeepSeek-R1-Zero 路徑\n    C -->|DeepSeek‑R1‑Zero (§2.2)| D[設計訓練模板 (§2.2.3)]\n    D --> E[建立規則式獎勵：正確性與格式 (§2.2.2)]\n    E --> F[抽樣群組輸出 o₁…o_G (§2.2.1, 式 1)]\n    F --> G[計算優勢 A_i (§2.2.1, 式 3)]\n    G --> H[計算 KL 散度懲罰 (§2.2.1, 式 2)]\n    H --> I[最大化 GRPO 目標 J_GRPO (§2.2.1, 式 1)]\n    I --> J[更新政策模型 π_θ]\n    J --> K[迭代至收斂]\n    K --> L[得到 DeepSeek‑R1‑Zero 模型]\n\n    %% DeepSeek-R1 路徑\n    C -->|DeepSeek‑R1 (§2.3)| M[階段 1：冷啟動 (§2.3.1)]\n    M --> N[收集長 CoT 冷啟動資料 (§2.3.1)]\n    N --> O[使用 SFT 微調基礎模型]\n    O --> P[得到冷啟動檢查點]\n\n    P --> Q[階段 2：推理導向 RL (§2.3.2)]\n    Q --> R[使用 GRPO 同前流程 (§2.2.1, 式 1)]\n    R --> S[計算語言一致性獎勵（自訂）]\n    S --> T[合併準確性與語言一致性獎勵 → 最終獎勵]\n    T --> U[執行 RL 迭代至收斂]\n    U --> V[得到推理導向 RL 檢查點]\n\n    V --> W[階段 3：拒絕抽樣與 SFT (§2.3.3)]\n    W --> X[從檢查點產生推理樣本，使用拒絕抽樣保留正確回應]\n    X --> Y[收集非推理樣本 (§2.3.3)]\n    Y --> Z[合併 600k 推理 + 200k 非推理 = 800k 樣本]\n    Z --> AA[使用 SFT 微調兩個 epoch]\n    AA --> AB[得到多任務微調模型]\n\n    AB --> AC[階段 4：全情境二次 RL (§2.3.4)]\n    AC --> AD[推理資料使用規則式獎勵]\n    AC --> AE[非推理資料使用偏好獎勵模型]\n    AD --> AF[有用性僅評估摘要]\n    AE --> AG[安全性評估完整回應]\n    AF --> AH[執行 RL 訓練]\n    AG --> AH\n    AH --> AI[得到最終 DeepSeek‑R1 模型]\n\n    AI --> AJ[蒸餾階段 (§2.4)]\n    AJ --> AK[使用 800k 樣本對小模型進行 SFT]\n    AK --> AL[產生小模型（Qwen、Llama）]\n    AL --> ZZZ[結束]\n\n    style A fill:#f9f,stroke:#333,stroke-width:2px\n    style ZZZ fill:#bbf,stroke:#333,stroke-width:2px",
+  "charts": 1,
+  "syntax_error_charts": 1,
+  "syntax_errors": [
+    "第 4 行：節點 D 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 5 行：節點 E 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 6 行：節點 F 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 7 行：節點 G 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 8 行：節點 H 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 9 行：節點 I 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 13 行：節點 M 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 14 行：節點 N 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 17 行：節點 Q 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 18 行：節點 R 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 23 行：節點 W 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 25 行：節點 Y 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 29 行：節點 AC 的標籤含有特殊符號 ()，沒有加引號會破圖",
+    "第 37 行：節點 AJ 的標籤含有特殊符號 ()，沒有加引號會破圖"
+  ],
+  "avg_nodes_per_chart": 39,
+  "seconds": 20.16,
+  "usage": {
+    "calls": 1,
+    "input_tokens": 3077,
+    "output_tokens": 2572,
+    "seconds": 20.16
+  },
+  "syntax_error_rate": 1.0,
+  "total_tokens": 5649,
+  "match": {
+    "D": "d1",
+    "F": "d2",
+    "E": "d3",
+    "G": "d4",
+    "I": "d5",
+    "M": "d6",
+    "Q": "d7",
+    "X": "d8",
+    "Y": "d9",
+    "AA": "d10",
+    "AC": "d11",
+    "AJ": "d12"
+  },
+  "metrics": {
+    "node_recall": 1.0,
+    "node_precision": 0.3077,
+    "edge_precision": 0.5,
+    "edge_recall": 0.4545,
+    "citation_accuracy": 0.5,
+    "counts": {
+      "gold_nodes": 12,
+      "pred_nodes": 39,
+      "matched": 12,
+      "gold_edges": 11,
+      "pred_edges_between_matched": 10
+    },
+    "missing_gold": [],
+    "per_node": [
+      {
+        "pred": "A",
+        "pred_label": "開始",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "B",
+        "pred_label": "準備基礎模型 DeepSeek‑V3‑Base",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "C",
+        "pred_label": "選擇訓練路徑",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "D",
+        "pred_label": "設計訓練模板 (§2.2.3",
+        "gold": "d1",
+        "gold_label": "設計訓練模板：先輸出推理過程，再給最後答案",
+        "pred_cite": [
+          "2.2.3",
+          []
+        ],
+        "gold_cite": [
+          "2.2.3",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "E",
+        "pred_label": "建立規則式獎勵：正確性與格式 (§2.2.2",
+        "gold": "d3",
+        "gold_label": "規則式獎勵：答案正確性 + 格式（推理放在 think 標籤內）",
+        "pred_cite": [
+          "2.2.2",
+          []
+        ],
+        "gold_cite": [
+          "2.2.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "F",
+        "pred_label": "抽樣群組輸出 o₁…o_G (§2.2.1, 式 1",
+        "gold": "d2",
+        "gold_label": "GRPO：每個問題從舊策略抽出一組回答",
+        "pred_cite": [
+          "2.2.1",
+          [
+            "1"
+          ]
+        ],
+        "gold_cite": [
+          "group-relative-policy-optimization",
+          [
+            "1"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "G",
+        "pred_label": "計算優勢 A_i (§2.2.1, 式 3",
+        "gold": "d4",
+        "gold_label": "用組內獎勵的平均和標準差算出優勢 A_i",
+        "pred_cite": [
+          "2.2.1",
+          [
+            "3"
+          ]
+        ],
+        "gold_cite": [
+          "group-relative-policy-optimization",
+          [
+            "3"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "H",
+        "pred_label": "計算 KL 散度懲罰 (§2.2.1, 式 2",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "2.2.1",
+          [
+            "2"
+          ]
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "I",
+        "pred_label": "最大化 GRPO 目標 J_GRPO (§2.2.1, 式 1",
+        "gold": "d5",
+        "gold_label": "最大化 GRPO 目標（clip + KL 懲罰）更新策略，得到 R1-Zero",
+        "pred_cite": [
+          "2.2.1",
+          [
+            "1"
+          ]
+        ],
+        "gold_cite": [
+          "group-relative-policy-optimization",
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "J",
+        "pred_label": "更新政策模型 π_θ",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "K",
+        "pred_label": "迭代至收斂",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "L",
+        "pred_label": "得到 DeepSeek‑R1‑Zero 模型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "M",
+        "pred_label": "階段 1：冷啟動 (§2.3.1",
+        "gold": "d6",
+        "gold_label": "冷啟動：收集數千筆可讀的長 CoT 資料，微調 DeepSeek-V3-Base",
+        "pred_cite": [
+          "2.3.1",
+          []
+        ],
+        "gold_cite": [
+          "2.3.1",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "N",
+        "pred_label": "收集長 CoT 冷啟動資料 (§2.3.1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "2.3.1",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "O",
+        "pred_label": "使用 SFT 微調基礎模型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "P",
+        "pred_label": "得到冷啟動檢查點",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "Q",
+        "pred_label": "階段 2：推理導向 RL (§2.3.2",
+        "gold": "d7",
+        "gold_label": "推理導向 RL：沿用 R1-Zero 的 RL，加上語言一致性獎勵",
+        "pred_cite": [
+          "2.3.2",
+          []
+        ],
+        "gold_cite": [
+          "2.3.2",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "R",
+        "pred_label": "使用 GRPO 同前流程 (§2.2.1, 式 1",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "2.2.1",
+          [
+            "1"
+          ]
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "S",
+        "pred_label": "計算語言一致性獎勵（自訂）",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "T",
+        "pred_label": "合併準確性與語言一致性獎勵 → 最終獎勵",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "U",
+        "pred_label": "執行 RL 迭代至收斂",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "V",
+        "pred_label": "得到推理導向 RL 檢查點",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "W",
+        "pred_label": "階段 3：拒絕抽樣與 SFT (§2.3.3",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "2.3.3",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "X",
+        "pred_label": "從檢查點產生推理樣本，使用拒絕抽樣保留正確回應",
+        "gold": "d8",
+        "gold_label": "RL 收斂後拒絕抽樣，留下正確且可讀的約 60 萬筆推理資料",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "reasoning-data",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "Y",
+        "pred_label": "收集非推理樣本 (§2.3.3",
+        "gold": "d9",
+        "gold_label": "沿用 DeepSeek-V3 的 SFT 資料，取得約 20 萬筆非推理資料",
+        "pred_cite": [
+          "2.3.3",
+          []
+        ],
+        "gold_cite": [
+          "non-reasoning-data",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "Z",
+        "pred_label": "合併 600k 推理 + 200k 非推理 = 800k 樣本",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AA",
+        "pred_label": "使用 SFT 微調兩個 epoch",
+        "gold": "d10",
+        "gold_label": "用約 80 萬筆資料微調 DeepSeek-V3-Base 兩個 epoch",
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": [
+          "2.3.3",
+          []
+        ],
+        "citation_ok": false
+      },
+      {
+        "pred": "AB",
+        "pred_label": "得到多任務微調模型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AC",
+        "pred_label": "階段 4：全情境二次 RL (§2.3.4",
+        "gold": "d11",
+        "gold_label": "全場景 RL：規則獎勵 + 偏好獎勵模型，提升有用性與無害性",
+        "pred_cite": [
+          "2.3.4",
+          []
+        ],
+        "gold_cite": [
+          "2.3.4",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "AD",
+        "pred_label": "推理資料使用規則式獎勵",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AE",
+        "pred_label": "非推理資料使用偏好獎勵模型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AF",
+        "pred_label": "有用性僅評估摘要",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AG",
+        "pred_label": "安全性評估完整回應",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AH",
+        "pred_label": "執行 RL 訓練",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AI",
+        "pred_label": "得到最終 DeepSeek‑R1 模型",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AJ",
+        "pred_label": "蒸餾階段 (§2.4",
+        "gold": "d12",
+        "gold_label": "蒸餾：用這 80 萬筆資料對 Qwen、Llama 小模型做 SFT（不做 RL）",
+        "pred_cite": [
+          "2.4",
+          []
+        ],
+        "gold_cite": [
+          "2.4",
+          []
+        ],
+        "citation_ok": true
+      },
+      {
+        "pred": "AK",
+        "pred_label": "使用 800k 樣本對小模型進行 SFT",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "AL",
+        "pred_label": "產生小模型（Qwen、Llama）",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      },
+      {
+        "pred": "ZZZ",
+        "pred_label": "結束",
+        "gold": null,
+        "gold_label": null,
+        "pred_cite": [
+          "",
+          []
+        ],
+        "gold_cite": null,
+        "citation_ok": null
+      }
+    ]
+  },
+  "node_recall": 1.0,
+  "node_precision": 0.3077,
+  "edge_precision": 0.5,
+  "edge_recall": 0.4545,
+  "citation_accuracy": 0.5
+}

@@ -1,0 +1,406 @@
+{
+  "nodes": [
+    {
+      "id": "A",
+      "label": "開始",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "B",
+      "label": "準備基礎模型 DeepSeek‑V3‑Base",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "C",
+      "label": "選擇訓練路徑",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "D",
+      "label": "設計訓練模板 (§2.2.3",
+      "section": "2.2.3",
+      "equations": []
+    },
+    {
+      "id": "E",
+      "label": "建立規則式獎勵：正確性與格式 (§2.2.2",
+      "section": "2.2.2",
+      "equations": []
+    },
+    {
+      "id": "F",
+      "label": "抽樣群組輸出 o₁…o_G (§2.2.1, 式 1",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "G",
+      "label": "計算優勢 A_i (§2.2.1, 式 3",
+      "section": "2.2.1",
+      "equations": [
+        "3"
+      ]
+    },
+    {
+      "id": "H",
+      "label": "計算 KL 散度懲罰 (§2.2.1, 式 2",
+      "section": "2.2.1",
+      "equations": [
+        "2"
+      ]
+    },
+    {
+      "id": "I",
+      "label": "最大化 GRPO 目標 J_GRPO (§2.2.1, 式 1",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "J",
+      "label": "更新政策模型 π_θ",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "K",
+      "label": "迭代至收斂",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "L",
+      "label": "得到 DeepSeek‑R1‑Zero 模型",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "M",
+      "label": "階段 1：冷啟動 (§2.3.1",
+      "section": "2.3.1",
+      "equations": []
+    },
+    {
+      "id": "N",
+      "label": "收集長 CoT 冷啟動資料 (§2.3.1",
+      "section": "2.3.1",
+      "equations": []
+    },
+    {
+      "id": "O",
+      "label": "使用 SFT 微調基礎模型",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "P",
+      "label": "得到冷啟動檢查點",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "Q",
+      "label": "階段 2：推理導向 RL (§2.3.2",
+      "section": "2.3.2",
+      "equations": []
+    },
+    {
+      "id": "R",
+      "label": "使用 GRPO 同前流程 (§2.2.1, 式 1",
+      "section": "2.2.1",
+      "equations": [
+        "1"
+      ]
+    },
+    {
+      "id": "S",
+      "label": "計算語言一致性獎勵（自訂）",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "T",
+      "label": "合併準確性與語言一致性獎勵 → 最終獎勵",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "U",
+      "label": "執行 RL 迭代至收斂",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "V",
+      "label": "得到推理導向 RL 檢查點",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "W",
+      "label": "階段 3：拒絕抽樣與 SFT (§2.3.3",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "X",
+      "label": "從檢查點產生推理樣本，使用拒絕抽樣保留正確回應",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "Y",
+      "label": "收集非推理樣本 (§2.3.3",
+      "section": "2.3.3",
+      "equations": []
+    },
+    {
+      "id": "Z",
+      "label": "合併 600k 推理 + 200k 非推理 = 800k 樣本",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AA",
+      "label": "使用 SFT 微調兩個 epoch",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AB",
+      "label": "得到多任務微調模型",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AC",
+      "label": "階段 4：全情境二次 RL (§2.3.4",
+      "section": "2.3.4",
+      "equations": []
+    },
+    {
+      "id": "AD",
+      "label": "推理資料使用規則式獎勵",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AE",
+      "label": "非推理資料使用偏好獎勵模型",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AF",
+      "label": "有用性僅評估摘要",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AG",
+      "label": "安全性評估完整回應",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AH",
+      "label": "執行 RL 訓練",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AI",
+      "label": "得到最終 DeepSeek‑R1 模型",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AJ",
+      "label": "蒸餾階段 (§2.4",
+      "section": "2.4",
+      "equations": []
+    },
+    {
+      "id": "AK",
+      "label": "使用 800k 樣本對小模型進行 SFT",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "AL",
+      "label": "產生小模型（Qwen、Llama）",
+      "section": "",
+      "equations": []
+    },
+    {
+      "id": "ZZZ",
+      "label": "結束",
+      "section": "",
+      "equations": []
+    }
+  ],
+  "edges": [
+    [
+      "A",
+      "B"
+    ],
+    [
+      "B",
+      "C"
+    ],
+    [
+      "C",
+      "D"
+    ],
+    [
+      "D",
+      "E"
+    ],
+    [
+      "E",
+      "F"
+    ],
+    [
+      "F",
+      "G"
+    ],
+    [
+      "G",
+      "H"
+    ],
+    [
+      "H",
+      "I"
+    ],
+    [
+      "I",
+      "J"
+    ],
+    [
+      "J",
+      "K"
+    ],
+    [
+      "K",
+      "L"
+    ],
+    [
+      "C",
+      "M"
+    ],
+    [
+      "M",
+      "N"
+    ],
+    [
+      "N",
+      "O"
+    ],
+    [
+      "O",
+      "P"
+    ],
+    [
+      "P",
+      "Q"
+    ],
+    [
+      "Q",
+      "R"
+    ],
+    [
+      "R",
+      "S"
+    ],
+    [
+      "S",
+      "T"
+    ],
+    [
+      "T",
+      "U"
+    ],
+    [
+      "U",
+      "V"
+    ],
+    [
+      "V",
+      "W"
+    ],
+    [
+      "W",
+      "X"
+    ],
+    [
+      "X",
+      "Y"
+    ],
+    [
+      "Y",
+      "Z"
+    ],
+    [
+      "Z",
+      "AA"
+    ],
+    [
+      "AA",
+      "AB"
+    ],
+    [
+      "AB",
+      "AC"
+    ],
+    [
+      "AC",
+      "AD"
+    ],
+    [
+      "AC",
+      "AE"
+    ],
+    [
+      "AD",
+      "AF"
+    ],
+    [
+      "AE",
+      "AG"
+    ],
+    [
+      "AF",
+      "AH"
+    ],
+    [
+      "AG",
+      "AH"
+    ],
+    [
+      "AH",
+      "AI"
+    ],
+    [
+      "AI",
+      "AJ"
+    ],
+    [
+      "AJ",
+      "AK"
+    ],
+    [
+      "AK",
+      "AL"
+    ],
+    [
+      "AL",
+      "ZZZ"
+    ]
+  ]
+}
